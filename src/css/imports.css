@@ -24,6 +24,7 @@
 
 /* === CORE COMPONENTS === */
 @import url("./core/grid.css");
+@import url("./core/designer-grid-fix.css");
 @import url("./core/buttons.css");
 @import url("./core/corners.css");
 @import url("./core/max-lines.css");
