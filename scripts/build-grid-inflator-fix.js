@@ -16,7 +16,9 @@ const path = require("path");
 
 const OUTPUT = path.join(__dirname, "..", "src", "css", "core", "designer-grid-fix.css");
 
-const GRID_SLOT = ":is(.grid-slot, .harvey-components-jan-25--grid-slot, .component-library--grid-slot)[data-wf-id]";
+// Library-installed e_grid only. Some sites (e.g. RIAA) also have an unrelated site class named plain "grid-slot",
+// so the bare class is left out on purpose.
+const GRID_SLOT = ":is(.harvey-components-jan-25--grid-slot, .component-library--grid-slot)[data-wf-id]";
 
 const BREAKPOINTS = [
   { id: "main", media: null },
