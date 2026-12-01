@@ -10,7 +10,7 @@ module.exports = [
     rules: { "no-unused-vars": ["error", { args: "none", caughtErrors: "none" }] },
   },
   {
-    files: ["build.js", "eslint.config.js"],
+    files: ["build.js", "eslint.config.js", "scripts/**/*.js"],
     languageOptions: { ecmaVersion: 2022, sourceType: "commonjs", globals: { ...globals.node } },
   },
 ];
