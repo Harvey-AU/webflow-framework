@@ -26,7 +26,8 @@ export default declareComponent(DeclaredIcon, {
       name: "Size",
       options: [...ICON_SIZE_OPTIONS],
       defaultValue: "inherit",
-      tooltip: "Relative to the surrounding text. Inherit = 1.35em, v1's icon height.",
+      tooltip:
+        "Relative to the surrounding text. Inherit = 1.35em, v1's icon height. Site uses the site's own icon height and width.",
     }),
     colour: props.Variant({
       name: "Colour",
@@ -36,10 +37,10 @@ export default declareComponent(DeclaredIcon, {
     weight: props.Number({
       name: "Weight",
       defaultValue: 1.25,
-      min: 0.5,
+      min: 0,
       max: 3,
       decimals: 2,
-      tooltip: "Stroke thickness. 1.25 is the v1 default. No effect on filled glyphs.",
+      tooltip: "Stroke thickness. 0 = as drawn. No effect on filled glyphs.",
     }),
   },
 });

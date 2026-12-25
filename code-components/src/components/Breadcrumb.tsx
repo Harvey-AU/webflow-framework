@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { typeSize, tokenValue, cssVar, type ColourOption, type TypeSizeOption } from "@/src/tokens";
 import { Icon } from "./Icon";
 import type { GlyphName } from "@/src/icons/glyphs";
+import { Css } from "./Css";
 
 /**
  * v3 Breadcrumb — port of v1's e_breadcrumb: Home plus up to three items.
@@ -73,7 +74,7 @@ export function Breadcrumb({
   };
   return (
     <nav className="crumbs" aria-label="Breadcrumb" style={style}>
-      <style>{CRUMB_CSS}</style>
+      <Css css={CRUMB_CSS} />
       <Crumb text={homeText} link={homeLink} />
       <Sep />
       <Crumb text={item1Text} link={item1Link} />

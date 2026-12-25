@@ -53,7 +53,12 @@
         "document-simple",
         "document-edit",
         "location-pin",
-        "graduate-cap"
+        "graduate-cap",
+        "custom-1",
+        "custom-2",
+        "custom-3",
+        "custom-4",
+        "custom-5"
       ]
     },
     "Icon position": {
@@ -296,6 +301,72 @@
       ]
     }
   },
+  "Background Image | Library": {
+    "Content align": {
+      "default": "center",
+      "options": [
+        "top",
+        "center",
+        "bottom"
+      ]
+    },
+    "Focal point": {
+      "default": "center",
+      "options": [
+        "center",
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ]
+    },
+    "Loading": {
+      "default": "lazy",
+      "options": [
+        "lazy",
+        "eager"
+      ]
+    },
+    "Overlay colour": {
+      "default": "none",
+      "options": [
+        "none",
+        "brand-1",
+        "brand-2",
+        "brand-3",
+        "brand-4",
+        "brand-5",
+        "brand-6",
+        "brand-7",
+        "brand-8",
+        "brand-9",
+        "brand-10",
+        "white",
+        "neutral-lightest",
+        "neutral-lighter",
+        "neutral-light",
+        "neutral",
+        "neutral-dark",
+        "neutral-darker",
+        "neutral-darkest",
+        "black"
+      ]
+    },
+    "Overlay opacity": {
+      "default": "50",
+      "options": [
+        "10",
+        "20",
+        "30",
+        "40",
+        "50",
+        "60",
+        "70",
+        "80",
+        "90"
+      ]
+    }
+  },
   "Breadcrumb | Library": {
     "Separator": {
       "default": "forward-slash",
@@ -349,7 +420,12 @@
         "document-simple",
         "document-edit",
         "location-pin",
-        "graduate-cap"
+        "graduate-cap",
+        "custom-1",
+        "custom-2",
+        "custom-3",
+        "custom-4",
+        "custom-5"
       ]
     },
     "Size": {
@@ -451,7 +527,17 @@
         "text-7",
         "text-8",
         "text-9",
-        "text-10"
+        "text-10",
+        "text-alt-1",
+        "text-alt-2",
+        "text-alt-3",
+        "text-alt-4",
+        "text-alt-5",
+        "text-alt-6",
+        "text-alt-7",
+        "text-alt-8",
+        "text-alt-9",
+        "text-alt-10"
       ]
     },
     "Size": {
@@ -463,7 +549,45 @@
         "short",
         "wider",
         "no-side-padding",
-        "no-padding"
+        "no-padding",
+        "short-classic",
+        "wider-classic"
+      ]
+    },
+    "Text size": {
+      "default": "inherit",
+      "options": [
+        "inherit",
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6",
+        "p",
+        "breadcrumb",
+        "tiny",
+        "xxxsmall",
+        "xxsmall",
+        "xsmall",
+        "small",
+        "medium",
+        "large",
+        "xlarge",
+        "xxlarge",
+        "xxxlarge",
+        "huge",
+        "xhuge"
+      ]
+    },
+    "Weight": {
+      "default": "inherit",
+      "options": [
+        "inherit",
+        "normal",
+        "medium",
+        "semibold",
+        "bold"
       ]
     },
     "Corners": {
@@ -480,6 +604,20 @@
         "button",
         "image",
         "circle"
+      ]
+    },
+    "Hover": {
+      "default": "standard",
+      "options": [
+        "standard",
+        "swap"
+      ]
+    },
+    "Layout": {
+      "default": "standard",
+      "options": [
+        "standard",
+        "classic"
       ]
     },
     "Glyph": {
@@ -534,7 +672,79 @@
         "document-simple",
         "document-edit",
         "location-pin",
-        "graduate-cap"
+        "graduate-cap",
+        "custom-1",
+        "custom-2",
+        "custom-3",
+        "custom-4",
+        "custom-5"
+      ]
+    },
+    "Before text": {
+      "default": "none",
+      "options": [
+        "none",
+        "arrow-down",
+        "arrow-left",
+        "arrow-right",
+        "arrow-up",
+        "arrow-stem-down",
+        "arrow-stem-left",
+        "arrow-stem-right",
+        "arrow-stem-up",
+        "arrow-stem-up-right",
+        "arrow-stem-up-left",
+        "arrow-stem-down-right",
+        "arrow-stem-down-left",
+        "arrow-stem-down-pipe",
+        "arrow-stem-up-pipe",
+        "arrow-stem-right-pipe",
+        "arrow-stem-left-pipe",
+        "triangle-down",
+        "triangle-up",
+        "triangle-right",
+        "triangle-left",
+        "forward-slash",
+        "pipe",
+        "dash",
+        "dash-long",
+        "dot",
+        "plus",
+        "close",
+        "menu",
+        "settings",
+        "search",
+        "search-2",
+        "send",
+        "cross-circle",
+        "check-circle",
+        "info-circle",
+        "more",
+        "user-circle",
+        "check-mark",
+        "quote",
+        "phone",
+        "crown",
+        "lock",
+        "law-hammer",
+        "book-open",
+        "video-play",
+        "document-simple",
+        "document-edit",
+        "location-pin",
+        "graduate-cap",
+        "custom-1",
+        "custom-2",
+        "custom-3",
+        "custom-4",
+        "custom-5"
+      ]
+    },
+    "Icon size": {
+      "default": "standard",
+      "options": [
+        "standard",
+        "site"
       ]
     }
   },
@@ -695,7 +905,64 @@
         "xlarge",
         "xxlarge",
         "huge",
-        "xhuge"
+        "xhuge",
+        "spacer-zero",
+        "spacer-xtiny",
+        "spacer-tiny",
+        "spacer-xxxsmall",
+        "spacer-xxsmall",
+        "spacer-xsmall",
+        "spacer-small",
+        "spacer-medium",
+        "spacer-large",
+        "spacer-xlarge",
+        "spacer-huge",
+        "spacer-custom-1",
+        "spacer-custom-2",
+        "spacer-custom-3",
+        "space-between"
+      ]
+    },
+    "Gap mobile L": {
+      "default": "inherit",
+      "options": [
+        "inherit",
+        "zero",
+        "tiny",
+        "xxsmall",
+        "xsmall",
+        "small",
+        "medium",
+        "large",
+        "xlarge",
+        "xxlarge",
+        "huge",
+        "xhuge",
+        "spacer-zero",
+        "spacer-xtiny",
+        "spacer-tiny",
+        "spacer-xxxsmall",
+        "spacer-xxsmall",
+        "spacer-xsmall",
+        "spacer-small",
+        "spacer-medium",
+        "spacer-large",
+        "spacer-xlarge",
+        "spacer-huge",
+        "spacer-custom-1",
+        "spacer-custom-2",
+        "spacer-custom-3"
+      ]
+    },
+    "Justify": {
+      "default": "start",
+      "options": [
+        "start",
+        "center",
+        "end",
+        "space-between",
+        "space-around",
+        "space-evenly"
       ]
     },
     "Wrap": {
@@ -823,6 +1090,15 @@
         "center",
         "end"
       ]
+    },
+    "Width": {
+      "default": "100",
+      "options": [
+        "none",
+        "50",
+        "75",
+        "100"
+      ]
     }
   },
   "Heading | Library": {
@@ -881,6 +1157,43 @@
         "underline-2",
         "underline-3",
         "strike-through"
+      ]
+    },
+    "Colour": {
+      "default": "inherit",
+      "options": [
+        "inherit",
+        "transparent",
+        "brand-1",
+        "brand-2",
+        "brand-3",
+        "brand-4",
+        "brand-5",
+        "brand-6",
+        "brand-7",
+        "brand-8",
+        "brand-9",
+        "brand-10",
+        "white",
+        "neutral-lightest",
+        "neutral-lighter",
+        "neutral-light",
+        "neutral",
+        "neutral-dark",
+        "neutral-darker",
+        "neutral-darkest",
+        "black"
+      ]
+    },
+    "Max lines": {
+      "default": "no-limit",
+      "options": [
+        "no-limit",
+        "1-line",
+        "2-lines",
+        "3-lines",
+        "4-lines",
+        "5-lines"
       ]
     },
     "Tag": {
@@ -1025,7 +1338,12 @@
         "document-simple",
         "document-edit",
         "location-pin",
-        "graduate-cap"
+        "graduate-cap",
+        "custom-1",
+        "custom-2",
+        "custom-3",
+        "custom-4",
+        "custom-5"
       ]
     },
     "Size": {
@@ -1035,7 +1353,8 @@
         "small",
         "medium",
         "large",
-        "xlarge"
+        "xlarge",
+        "site"
       ]
     },
     "Colour": {
@@ -1262,6 +1581,28 @@
         "center",
         "end"
       ]
+    },
+    "Max width": {
+      "default": "none",
+      "options": [
+        "none",
+        "xxxxtiny",
+        "xxxtiny",
+        "xxtiny",
+        "xtiny",
+        "tiny",
+        "xxxsmall",
+        "xxsmall",
+        "xsmall",
+        "small",
+        "medium",
+        "large",
+        "xlarge",
+        "xxlarge",
+        "custom-1",
+        "custom-2",
+        "custom-3"
+      ]
     }
   },
   "Tag | Library": {
@@ -1311,7 +1652,17 @@
         "text-7",
         "text-8",
         "text-9",
-        "text-10"
+        "text-10",
+        "text-alt-1",
+        "text-alt-2",
+        "text-alt-3",
+        "text-alt-4",
+        "text-alt-5",
+        "text-alt-6",
+        "text-alt-7",
+        "text-alt-8",
+        "text-alt-9",
+        "text-alt-10"
       ]
     },
     "Size": {
@@ -1323,7 +1674,9 @@
         "short",
         "wider",
         "no-side-padding",
-        "no-padding"
+        "no-padding",
+        "short-classic",
+        "wider-classic"
       ]
     },
     "Corners": {
@@ -1394,7 +1747,12 @@
         "document-simple",
         "document-edit",
         "location-pin",
-        "graduate-cap"
+        "graduate-cap",
+        "custom-1",
+        "custom-2",
+        "custom-3",
+        "custom-4",
+        "custom-5"
       ]
     },
     "After text": {
@@ -1449,7 +1807,12 @@
         "document-simple",
         "document-edit",
         "location-pin",
-        "graduate-cap"
+        "graduate-cap",
+        "custom-1",
+        "custom-2",
+        "custom-3",
+        "custom-4",
+        "custom-5"
       ]
     }
   },
@@ -1511,6 +1874,43 @@
         "strike-through"
       ]
     },
+    "Colour": {
+      "default": "inherit",
+      "options": [
+        "inherit",
+        "transparent",
+        "brand-1",
+        "brand-2",
+        "brand-3",
+        "brand-4",
+        "brand-5",
+        "brand-6",
+        "brand-7",
+        "brand-8",
+        "brand-9",
+        "brand-10",
+        "white",
+        "neutral-lightest",
+        "neutral-lighter",
+        "neutral-light",
+        "neutral",
+        "neutral-dark",
+        "neutral-darker",
+        "neutral-darkest",
+        "black"
+      ]
+    },
+    "Max lines": {
+      "default": "no-limit",
+      "options": [
+        "no-limit",
+        "1-line",
+        "2-lines",
+        "3-lines",
+        "4-lines",
+        "5-lines"
+      ]
+    },
     "Glyph": {
       "default": "none",
       "options": [
@@ -1563,7 +1963,12 @@
         "document-simple",
         "document-edit",
         "location-pin",
-        "graduate-cap"
+        "graduate-cap",
+        "custom-1",
+        "custom-2",
+        "custom-3",
+        "custom-4",
+        "custom-5"
       ]
     }
   }

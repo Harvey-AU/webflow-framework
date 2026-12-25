@@ -2,7 +2,7 @@ import { declareComponent } from "@webflow/react";
 import { props } from "@webflow/data-types";
 import { HiddenPlaceholder } from "./HiddenPlaceholder";
 import { Text, type TextProps } from "@/src/components/Text";
-import { DECORATION_OPTIONS } from "@/src/components/typography";
+import { DECORATION_OPTIONS, MAX_LINES_OPTIONS } from "@/src/components/typography";
 import { GLYPH_NAMES } from "@/src/icons/glyphs";
 import { tokenOptions, typeSizeOptions } from "@/src/tokens";
 
@@ -41,6 +41,21 @@ export default declareComponent(DeclaredText, {
       group: "Style",
       options: [...DECORATION_OPTIONS],
       defaultValue: "none",
+    }),
+    colour: props.Variant({
+      name: "Colour",
+      group: "Style",
+      options: tokenOptions("colour"),
+      defaultValue: "inherit",
+      tooltip: "Inherit follows the parent's text colour (e.g. the Container). Any other choice wins over it.",
+    }),
+    maxLines: props.Variant({
+      name: "Max lines",
+      group: "Style",
+      options: [...MAX_LINES_OPTIONS],
+      defaultValue: "no-limit",
+      tooltip:
+        'Cuts the text after N lines with "…"; the full text stays in the page. Switch to no-limit to edit long copy on canvas.',
     }),
     text: props.TextNode({ name: "Text", group: "Content", defaultValue: "Text", multiline: true }),
     icon: props.Variant({

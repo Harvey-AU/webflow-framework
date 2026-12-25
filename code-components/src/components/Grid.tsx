@@ -5,6 +5,7 @@ import {
   type GapOption,
   type AlignmentOption,
 } from "@/src/tokens";
+import { Css } from "./Css";
 
 /**
  * v3 Grid — CSS grid with responsive column and direction axes.
@@ -24,6 +25,8 @@ import {
 export type GridDirection = "standard" | "reverse";
 export type GridDirectionOverride = GridDirection | "inherit";
 export type GridColumnsOverride = ColumnsOption | "inherit";
+export const GRID_WIDTH_OPTIONS = ["none", "50", "75", "100"] as const;
+export type GridWidth = (typeof GRID_WIDTH_OPTIONS)[number];
 
 export type GridProps = {
   columns?: ColumnsOption;
@@ -35,6 +38,8 @@ export type GridProps = {
   directionTablet?: GridDirectionOverride;
   directionMobileL?: GridDirectionOverride;
   valign?: AlignmentOption;
+  /** Width of the grid itself, as a % of its parent. */
+  width?: GridWidth;
   children?: ReactNode;
 };
 
@@ -44,7 +49,8 @@ export type GridProps = {
 const GRID_CSS = `
 .grid {
   display: var(--disp, grid);
-  width: 100%;
+  /* --w unset (Width: none) leaves width at its initial value. */
+  width: var(--w);
   grid-template-columns: var(--cols);
   flex-direction: column-reverse;
   direction: var(--dir, ltr);
@@ -102,6 +108,7 @@ export function Grid({
   directionTablet = "inherit",
   directionMobileL = "inherit",
   valign = "center",
+  width = "100",
   children,
 }: GridProps) {
   const colsT = columnsTablet === "inherit" ? columns : columnsTablet;
@@ -129,6 +136,7 @@ export function Grid({
     tier.flex ? "stretch" : tokenValue("alignment", valign);
 
   const style = {
+    ...(width !== "none" && { "--w": `${width}%` }),
     columnGap: tokenValue("gap", columnGap),
     rowGap: tokenValue("gap", rowGap),
     "--ai": align(base),
@@ -147,7 +155,7 @@ export function Grid({
 
   return (
     <div className="grid" style={style}>
-      <style>{GRID_CSS}</style>
+      <Css css={GRID_CSS} />
       {children}
     </div>
   );

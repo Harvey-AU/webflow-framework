@@ -13,6 +13,7 @@ import {
   type CornersOption,
   type PaddingOption,
 } from "@/src/tokens";
+import { Css } from "./Css";
 
 /**
  * v3 Accordion — one FAQ item on native `<details>/<summary>`: no JS state,
@@ -156,7 +157,7 @@ export function Accordion({
         {createElement(titleTag, { className: "acc-title" }, title)}
         {iconPosition === "after" && iconBox}
       </summary>
-      <style>{ACC_CSS}</style>
+      <Css css={ACC_CSS} />
       <div className="acc-body">
         <RichText content={body} styleMode={bodyStyle} size={bodySize} align={bodyAlign} colour={bodyColour} />
       </div>
