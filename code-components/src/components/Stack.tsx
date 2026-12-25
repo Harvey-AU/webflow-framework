@@ -1,13 +1,15 @@
 import type { CSSProperties, ReactNode } from "react";
-import { tokenValue, type AlignmentOption } from "@/src/tokens";
+import { tokenValue, type AlignmentOption, type MaxWidthTokenOption } from "@/src/tokens";
 
 /**
  * v3 Stack — vertical flex column. Spacing between children comes from
  * Spacer blocks, not a gap: deliberate, so spacing is visible in the tree
- * (component-spec.md). One setting: horizontal alignment of children.
+ * (component-spec.md). Settings: horizontal alignment of children, and a
+ * width cap from the site's max-width variables.
  */
 export type StackProps = {
   alignment?: AlignmentOption;
+  maxWidth?: MaxWidthTokenOption;
   children?: ReactNode;
 };
 
@@ -23,9 +25,10 @@ const STACK_CSS = `
 ::slotted([slot]) { display: contents; }
 `;
 
-export function Stack({ alignment = "stretch", children }: StackProps) {
+export function Stack({ alignment = "stretch", maxWidth = "none", children }: StackProps) {
   const style: CSSProperties = {
     alignItems: tokenValue("alignment", alignment),
+    maxWidth: maxWidth === "none" ? undefined : tokenValue("maxWidth", maxWidth),
   };
   return (
     <div className="stack" style={style}>

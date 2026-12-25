@@ -26,6 +26,9 @@ export const BUTTON_SIZE_OPTIONS = [
 ] as const;
 export type ButtonSize = (typeof BUTTON_SIZE_OPTIONS)[number];
 
+export const BUTTON_WEIGHT_OPTIONS = ["inherit", "normal", "medium", "semibold", "bold"] as const;
+export type ButtonWeight = (typeof BUTTON_WEIGHT_OPTIONS)[number];
+
 /* Paddings from the site's Sizing Button variables (site's own --_ set first,
    library-namespaced copy as fallback). Verified on the Component Library and
    CAF variable panels 2026-09-20: standard / wide / short-narrow /
@@ -99,7 +102,7 @@ export const BUTTON_RESTING_CSS = `
   font-size: ${P_TYPE.fontSize};
   line-height: ${P_TYPE.lineHeight};
   letter-spacing: ${P_TYPE.letterSpacing};
-  font-weight: ${cssVar("font---weight--tag--p")};
+  font-weight: var(--btn-fw, ${cssVar("font---weight--tag--p")});
 }
 .btn-fill { background: var(--btn-bg); color: var(--btn-fg); border: 1px solid var(--btn-bg); }
 .btn-outline, .btn-nofill { background: transparent; color: var(--btn-bg); border: 1px solid var(--btn-bg); }
@@ -109,7 +112,10 @@ export const BUTTON_RESTING_CSS = `
 
 const BUTTON_CSS = `
 ${BUTTON_RESTING_CSS}
-.btn { cursor: pointer; }
+.btn {
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
 .btn-fill:hover { background: var(--btn-hbg); color: var(--btn-hfg); border-color: var(--btn-hbg); }
 .btn-outline:hover { background: var(--btn-bg); color: var(--btn-fg); }
 .btn-nofill:hover { color: var(--btn-hbg); border-color: var(--btn-hbg); }
@@ -127,6 +133,7 @@ export type ButtonProps = {
   link?: { href: string; target?: string };
   colour?: ButtonColour;
   size?: ButtonSize;
+  weight?: ButtonWeight;
   corners?: CornersOption;
   icon?: IconChoice;
 };
@@ -136,12 +143,14 @@ export function Button({
   link,
   colour = "standard",
   size = "standard",
+  weight = "inherit",
   corners = "button",
   icon = "none",
 }: ButtonProps) {
   const style = {
     ...buttonColourVars(colour),
     "--btn-p": SIZE_PADDING[size],
+    "--btn-fw": weight === "inherit" ? cssVar("font---weight--tag--p") : tokenValue("weight", weight),
     "--btn-r": tokenValue("corners", corners),
     "--btn-gap": cssVar("sizing-spacer-gap---gap--icon-base"),
   } as CSSProperties;

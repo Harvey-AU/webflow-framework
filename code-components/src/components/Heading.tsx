@@ -6,8 +6,15 @@ import {
   type TypeSizeOption,
   type WeightOption,
   type TextAlignOption,
+  type ColourOption,
 } from "@/src/tokens";
-import { TYPE_CSS, decorationStyle, type DecorationOption } from "./typography";
+import {
+  TYPE_CSS,
+  decorationStyle,
+  maxLinesStyle,
+  type DecorationOption,
+  type MaxLinesOption,
+} from "./typography";
 
 /**
  * v3 Heading. Tag is SEO-only; Size is separate. `Size: inherit` resolves to
@@ -27,6 +34,8 @@ export type HeadingProps = {
   weight?: WeightOption | "inherit";
   align?: TextAlignOption | "inherit";
   decoration?: DecorationOption;
+  colour?: ColourOption;
+  maxLines?: MaxLinesOption;
 };
 
 export function Heading({
@@ -36,6 +45,8 @@ export function Heading({
   weight = "inherit",
   align = "inherit",
   decoration = "none",
+  colour = "inherit",
+  maxLines = "no-limit",
 }: HeadingProps) {
   const sized = typeSize(size === "inherit" ? tag : size);
   const style: CSSProperties = {
@@ -47,7 +58,9 @@ export function Heading({
     // default bold wins inside the shadow root, whatever the site's tag weight.
     fontWeight: weight === "inherit" ? cssVar(`font---weight--tag--${tag}`) : tokenValue("weight", weight),
     textAlign: align === "inherit" ? undefined : (tokenValue("textAlign", align) as CSSProperties["textAlign"]),
+    color: tokenValue("colour", colour), // undefined for inherit → the Container's text colour
     ...decorationStyle(decoration),
+    ...maxLinesStyle(maxLines),
   };
   return createElement(
     tag,

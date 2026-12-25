@@ -296,6 +296,72 @@
       ]
     }
   },
+  "Background Image | Library": {
+    "Content align": {
+      "default": "center",
+      "options": [
+        "top",
+        "center",
+        "bottom"
+      ]
+    },
+    "Focal point": {
+      "default": "center",
+      "options": [
+        "center",
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ]
+    },
+    "Loading": {
+      "default": "lazy",
+      "options": [
+        "lazy",
+        "eager"
+      ]
+    },
+    "Overlay colour": {
+      "default": "none",
+      "options": [
+        "none",
+        "brand-1",
+        "brand-2",
+        "brand-3",
+        "brand-4",
+        "brand-5",
+        "brand-6",
+        "brand-7",
+        "brand-8",
+        "brand-9",
+        "brand-10",
+        "white",
+        "neutral-lightest",
+        "neutral-lighter",
+        "neutral-light",
+        "neutral",
+        "neutral-dark",
+        "neutral-darker",
+        "neutral-darkest",
+        "black"
+      ]
+    },
+    "Overlay opacity": {
+      "default": "50",
+      "options": [
+        "10",
+        "20",
+        "30",
+        "40",
+        "50",
+        "60",
+        "70",
+        "80",
+        "90"
+      ]
+    }
+  },
   "Breadcrumb | Library": {
     "Separator": {
       "default": "forward-slash",
@@ -464,6 +530,16 @@
         "wider",
         "no-side-padding",
         "no-padding"
+      ]
+    },
+    "Weight": {
+      "default": "inherit",
+      "options": [
+        "inherit",
+        "normal",
+        "medium",
+        "semibold",
+        "bold"
       ]
     },
     "Corners": {
@@ -698,6 +774,17 @@
         "xhuge"
       ]
     },
+    "Justify": {
+      "default": "start",
+      "options": [
+        "start",
+        "center",
+        "end",
+        "space-between",
+        "space-around",
+        "space-evenly"
+      ]
+    },
     "Wrap": {
       "default": "no-wrap",
       "options": [
@@ -823,6 +910,15 @@
         "center",
         "end"
       ]
+    },
+    "Width": {
+      "default": "100",
+      "options": [
+        "none",
+        "50",
+        "75",
+        "100"
+      ]
     }
   },
   "Heading | Library": {
@@ -881,6 +977,43 @@
         "underline-2",
         "underline-3",
         "strike-through"
+      ]
+    },
+    "Colour": {
+      "default": "inherit",
+      "options": [
+        "inherit",
+        "transparent",
+        "brand-1",
+        "brand-2",
+        "brand-3",
+        "brand-4",
+        "brand-5",
+        "brand-6",
+        "brand-7",
+        "brand-8",
+        "brand-9",
+        "brand-10",
+        "white",
+        "neutral-lightest",
+        "neutral-lighter",
+        "neutral-light",
+        "neutral",
+        "neutral-dark",
+        "neutral-darker",
+        "neutral-darkest",
+        "black"
+      ]
+    },
+    "Max lines": {
+      "default": "no-limit",
+      "options": [
+        "no-limit",
+        "1-line",
+        "2-lines",
+        "3-lines",
+        "4-lines",
+        "5-lines"
       ]
     },
     "Tag": {
@@ -1262,6 +1395,28 @@
         "center",
         "end"
       ]
+    },
+    "Max width": {
+      "default": "none",
+      "options": [
+        "none",
+        "xxxxtiny",
+        "xxxtiny",
+        "xxtiny",
+        "xtiny",
+        "tiny",
+        "xxxsmall",
+        "xxsmall",
+        "xsmall",
+        "small",
+        "medium",
+        "large",
+        "xlarge",
+        "xxlarge",
+        "custom-1",
+        "custom-2",
+        "custom-3"
+      ]
     }
   },
   "Tag | Library": {
@@ -1509,6 +1664,43 @@
         "underline-2",
         "underline-3",
         "strike-through"
+      ]
+    },
+    "Colour": {
+      "default": "inherit",
+      "options": [
+        "inherit",
+        "transparent",
+        "brand-1",
+        "brand-2",
+        "brand-3",
+        "brand-4",
+        "brand-5",
+        "brand-6",
+        "brand-7",
+        "brand-8",
+        "brand-9",
+        "brand-10",
+        "white",
+        "neutral-lightest",
+        "neutral-lighter",
+        "neutral-light",
+        "neutral",
+        "neutral-dark",
+        "neutral-darker",
+        "neutral-darkest",
+        "black"
+      ]
+    },
+    "Max lines": {
+      "default": "no-limit",
+      "options": [
+        "no-limit",
+        "1-line",
+        "2-lines",
+        "3-lines",
+        "4-lines",
+        "5-lines"
       ]
     },
     "Glyph": {

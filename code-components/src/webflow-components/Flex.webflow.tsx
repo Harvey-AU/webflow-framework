@@ -1,7 +1,7 @@
 import { declareComponent } from "@webflow/react";
 import { props } from "@webflow/data-types";
 import { HiddenPlaceholder } from "./HiddenPlaceholder";
-import { Flex, type FlexProps } from "@/src/components/Flex";
+import { Flex, JUSTIFY_OPTIONS, type FlexProps } from "@/src/components/Flex";
 import { tokenOptions } from "@/src/tokens";
 
 function DeclaredFlex({ show = true, ...rest }: FlexProps & { show?: boolean }) {
@@ -36,6 +36,14 @@ export default declareComponent(DeclaredFlex, {
       group: "Layout",
       options: tokenOptions("gap"),
       defaultValue: "small",
+    }),
+    justify: props.Variant({
+      name: "Justify",
+      group: "Layout",
+      options: [...JUSTIFY_OPTIONS],
+      defaultValue: "start",
+      tooltip:
+        "Distributes items along the direction — across in a row, down in a column. Gap stays the minimum space between items.",
     }),
     wrap: props.Variant({
       name: "Wrap",

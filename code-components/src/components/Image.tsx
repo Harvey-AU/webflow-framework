@@ -72,7 +72,7 @@ export type ImageProps = {
  */
 const WEBFLOW_PLACEHOLDER = /plugins\/Basic\/assets\/placeholder/;
 
-function realSrc(asset?: { src: string }): string | undefined {
+export function realSrc(asset?: { src: string }): string | undefined {
   const src = asset?.src;
   if (!src || WEBFLOW_PLACEHOLDER.test(src)) return undefined;
   return src;

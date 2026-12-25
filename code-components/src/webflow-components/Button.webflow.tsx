@@ -5,6 +5,7 @@ import {
   Button,
   BUTTON_COLOUR_OPTIONS,
   BUTTON_SIZE_OPTIONS,
+  BUTTON_WEIGHT_OPTIONS,
   type ButtonProps,
 } from "@/src/components/Button";
 import { GLYPH_NAMES } from "@/src/icons/glyphs";
@@ -35,6 +36,13 @@ export default declareComponent(DeclaredButton, {
       group: "Style",
       options: [...BUTTON_SIZE_OPTIONS],
       defaultValue: "standard",
+    }),
+    weight: props.Variant({
+      name: "Weight",
+      group: "Style",
+      options: [...BUTTON_WEIGHT_OPTIONS],
+      defaultValue: "inherit",
+      tooltip: "Inherit uses the site's paragraph weight (the usual button look). Normal = regular.",
     }),
     corners: props.Variant({
       name: "Corners",

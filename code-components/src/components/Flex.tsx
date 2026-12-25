@@ -10,11 +10,21 @@ import { tokenValue, type GapOption } from "@/src/tokens";
 export type FlexDirection = "row" | "column";
 export type FlexDirectionOverride = FlexDirection | "inherit";
 export type FlexWrap = "no-wrap" | "wrap";
+export const JUSTIFY_OPTIONS = [
+  "start",
+  "center",
+  "end",
+  "space-between",
+  "space-around",
+  "space-evenly",
+] as const;
+export type FlexJustify = (typeof JUSTIFY_OPTIONS)[number];
 
 export type FlexProps = {
   direction?: FlexDirection;
   directionMobileL?: FlexDirectionOverride;
   gap?: GapOption;
+  justify?: FlexJustify;
   wrap?: FlexWrap;
   children?: ReactNode;
 };
@@ -40,16 +50,27 @@ const FLEX_CSS = `
 
 const crossAxis = (dir: FlexDirection) => (dir === "row" ? "center" : "stretch");
 
+const JUSTIFY: Record<FlexJustify, string> = {
+  start: "flex-start",
+  center: "center",
+  end: "flex-end",
+  "space-between": "space-between",
+  "space-around": "space-around",
+  "space-evenly": "space-evenly",
+};
+
 export function Flex({
   direction = "row",
   directionMobileL = "inherit",
   gap = "small",
+  justify = "start",
   wrap = "no-wrap",
   children,
 }: FlexProps) {
   const dirML = directionMobileL === "inherit" ? direction : directionMobileL;
   const style = {
     gap: tokenValue("gap", gap),
+    justifyContent: JUSTIFY[justify],
     flexWrap: wrap === "wrap" ? ("wrap" as const) : ("nowrap" as const),
     "--fd": direction,
     "--fai": crossAxis(direction),
