@@ -9,6 +9,7 @@ import {
   type ButtonSize,
   type IconChoice,
 } from "./Button";
+import { Css } from "./Css";
 import { Icon } from "./Icon";
 
 /**
@@ -47,7 +48,7 @@ export function Tag({
   } as CSSProperties;
   return (
     <div className={`btn ${buttonFamilyClass(colour)}`} style={style}>
-      <style>{TAG_CSS}</style>
+      <Css css={TAG_CSS} />
       {iconBefore !== "none" && <Icon glyph={iconBefore} />}
       <span>{text}</span>
       {iconAfter !== "none" && <Icon glyph={iconAfter} />}

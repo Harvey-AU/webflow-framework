@@ -15,6 +15,7 @@ import {
   type DecorationOption,
   type MaxLinesOption,
 } from "./typography";
+import { Css } from "./Css";
 
 /**
  * v3 Heading. Tag is SEO-only; Size is separate. `Size: inherit` resolves to
@@ -65,7 +66,7 @@ export function Heading({
   return createElement(
     tag,
     { className: "t", style },
-    <style>{TYPE_CSS}</style>,
+    <Css css={TYPE_CSS} />,
     text,
   );
 }

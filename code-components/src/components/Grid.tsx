@@ -5,6 +5,7 @@ import {
   type GapOption,
   type AlignmentOption,
 } from "@/src/tokens";
+import { Css } from "./Css";
 
 /**
  * v3 Grid — CSS grid with responsive column and direction axes.
@@ -154,7 +155,7 @@ export function Grid({
 
   return (
     <div className="grid" style={style}>
-      <style>{GRID_CSS}</style>
+      <Css css={GRID_CSS} />
       {children}
     </div>
   );

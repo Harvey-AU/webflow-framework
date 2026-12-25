@@ -1,8 +1,13 @@
 import { declareComponent } from "@webflow/react";
 import { props } from "@webflow/data-types";
 import { HiddenPlaceholder } from "./HiddenPlaceholder";
-import { Flex, JUSTIFY_OPTIONS, type FlexProps } from "@/src/components/Flex";
-import { tokenOptions } from "@/src/tokens";
+import {
+  Flex,
+  FLEX_GAP_MOBILE_OPTIONS,
+  FLEX_GAP_OPTIONS,
+  JUSTIFY_OPTIONS,
+  type FlexProps,
+} from "@/src/components/Flex";
 
 function DeclaredFlex({ show = true, ...rest }: FlexProps & { show?: boolean }) {
   if (!show) return <HiddenPlaceholder />;
@@ -34,8 +39,17 @@ export default declareComponent(DeclaredFlex, {
     gap: props.Variant({
       name: "Gap",
       group: "Layout",
-      options: tokenOptions("gap"),
+      options: [...FLEX_GAP_OPTIONS],
       defaultValue: "small",
+      tooltip:
+        "The spacer options use the spacer scale. space-between here is the old way — use Justify instead. It will be removed.",
+    }),
+    gapMobileL: props.Variant({
+      name: "Gap mobile L",
+      group: "Layout",
+      options: [...FLEX_GAP_MOBILE_OPTIONS],
+      defaultValue: "inherit",
+      tooltip: "Applies 767px and below. The spacer options use the spacer scale.",
     }),
     justify: props.Variant({
       name: "Justify",

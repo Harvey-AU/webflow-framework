@@ -17,6 +17,7 @@ import {
 } from "./typography";
 import { Icon } from "./Icon";
 import type { GlyphName } from "@/src/icons/glyphs";
+import { Css } from "./Css";
 
 /**
  * v3 Text — paragraph block, also the label inside Button/Tag so button
@@ -59,7 +60,7 @@ export function Text({
   };
   return (
     <p className="t" style={{ ...style, ...decorationStyle(decoration), ...maxLinesStyle(maxLines) }}>
-      <style>{TYPE_CSS}</style>
+      <Css css={TYPE_CSS} />
       {text}
       {icon !== "none" && (
         <span style={{ marginLeft: cssVar("sizing-spacer-gap---gap--icon-base") }}>

@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { tokenValue, type AlignmentOption, type MaxWidthTokenOption } from "@/src/tokens";
+import { Css } from "./Css";
 
 /**
  * v3 Stack — vertical flex column. Spacing between children comes from
@@ -32,7 +33,7 @@ export function Stack({ alignment = "stretch", maxWidth = "none", children }: St
   };
   return (
     <div className="stack" style={style}>
-      <style>{STACK_CSS}</style>
+      <Css css={STACK_CSS} />
       {children}
     </div>
   );

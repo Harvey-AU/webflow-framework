@@ -22,7 +22,8 @@ Slot. `Show` · `Alignment` (stretch/start/center/end, default stretch — the O
 BUILT 2026-09-13 (`src/components/Stack.tsx`).
 
 ### Flex  (row/column group, e.g. buttons or tags)
-Slot. `Show` · `Direction` (row/column, default row) · `Direction mobile L` (inherit/row/column, applies ≤767 — added 2026-09-13, e.g. stack a button row on mobile) · `Gap` (gap scale, default small — judgment call, no v1 evidence) · `Wrap` (no-wrap/wrap, default **no-wrap** — decided 2026-09-13, overrides v2's wrap-by-default) · row centres items, column stretches them.
+Slot. `Show` · `Direction` (row/column, default row) · `Direction mobile L` (inherit/row/column, applies ≤767 — added 2026-09-13, e.g. stack a button row on mobile) · `Gap` (gap scale + `spacer-*` from the spacer scale, default small — judgment call, no v1 evidence) · `Gap mobile L` (inherit + the same options, applies ≤767) · `Justify` (start/center/end/space-between/space-around/space-evenly, default start) · `Wrap` (no-wrap/wrap, default **no-wrap** — decided 2026-09-13, overrides v2's wrap-by-default) · row centres items, column stretches them.
+`Gap: space-between` is legacy (v51 and older; v52 moved it to Justify). CAF still uses it in `Headings | Heading & Button | CAF` and `Cards | Image + heading with icon | CAF` (audited 2026-12-25; no other site). Remove the option once those two are on Justify.
 BUILT 2026-09-13 (`src/components/Flex.tsx`).
 
 ## Content blocks
@@ -44,6 +45,7 @@ No Decoration prop (dropped 2026-09-13 — decorating a whole rich text block un
 `Show` · `Text` · `Link` · `Colour` (ALL 44 options confirmed 2026-09-13: standard · colour-1…10 · outline-1…10 · outline-no-fill-1…3 · hover-1…10 · text-1…10) · `Size` (standard, xshort-narrow, short-narrow, short, wider, no-side-padding, no-padding) · `Corners` · `Show icon` (default ON) + `Icon` (default glyph `arrow-stem-up-right` — v1/CAF behaviour, confirmed 2026-09-13)
 Carries its own `:focus-visible` ring (shadow DOM — page CSS can't provide it).
 Structure: a link containing a Text label — so size/weight/family/decoration are inherited, not duplicated. Hover states come from the semantic colour layer.
+**v1 behaviour is opt-in** (user 2026-12-25: everything a setting, defaults never move — CAF is built on them). Defaults render v3's own button; `Layout: classic`, `Hover: swap`, `Icon size: site`, `Icon weight: 0`, `Text size`, `Before text`, `text-alt-N`, `short-classic`/`wider-classic` and the offsets reproduce v1. Recipe in `v1-parity.md`.
 
 ### Tag
 Identical styling to Button, **no link and no hover**. `Show` · `Text` · `Colour` · `Size` · `Corners`
@@ -65,7 +67,7 @@ Resurrected from v1 (was on the deferred list). A divider with **two built-in sp
 The hr defaults keep sites theming dividers through the same semantic variables v1 used.
 
 ### Icon
-`Show` · `Glyph` · `Size` · `Colour` · `Weight` (Number, stroke-width — user 2026-09-13: "sometimes stroke is too much". Only affects stroke-based glyphs; filled glyphs ignore it — establish which are which during mask extraction and note per glyph). **All ~60 v1 glyphs ship** (user 2026-09-13 — as v1, no starter-set trim); see `icons.md`. Inline SVG, names are the API.
+`Show` · `Glyph` · `Size` (… + `site` = the site's `--icon_element-height` and `--icon_<glyph>-width`, v1's box) · `Colour` · `Weight` (Number, stroke-width — user 2026-09-13: "sometimes stroke is too much". 0 = as drawn, v1's look: 12 glyphs are drawn at 1, not 1.25. Only affects stroke-based glyphs; filled glyphs ignore it — establish which are which during mask extraction and note per glyph). **All ~60 v1 glyphs ship** (user 2026-09-13 — as v1, no starter-set trim), plus `custom-1…5`, v1's per-site icons from `--icon_custom-N`; see `icons.md`. Inline SVG, names are the API.
 
 ### Breadcrumb
 `Show` · `Home text` · `Item 1 text/link` · `Item 2 show/text/link` · `Item 3 show/text/link` · `Size` · `Colour`

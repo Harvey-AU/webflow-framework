@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { tokenValue, type ColourOption } from "@/src/tokens";
 import { realSrc, type ImageLoading } from "./Image";
+import { Css } from "./Css";
 
 /**
  * v3 Background Image — a cover image behind its content, with min heights
@@ -90,7 +91,7 @@ export function BackgroundImage({
   const load = { loading, ...(loading === "eager" && { fetchpriority: "high" }) };
   return (
     <div className="bg" style={style}>
-      <style>{BG_CSS}</style>
+      <Css css={BG_CSS} />
       {image?.src && (
         <img className={mobileSrc ? "bg-img bg-img-d" : "bg-img"} src={image.src} alt={image.alt ?? ""} {...load} />
       )}

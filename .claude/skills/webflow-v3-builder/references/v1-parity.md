@@ -10,7 +10,7 @@ Source: a fresh read of `Library | Text Image` (142 props + 2 slots) during the 
 | Columns + 3 breakpoints · Column gap · Row gap | Grid, same names |
 | Image Left/Right (two booleans) | Grid `Direction` (standard/reverse) — cleaner |
 | Content Alignment | Stack `Alignment` (horizontal) + Grid `Vertical alignment` |
-| #ID | Container `ID` |
+| #ID | Webflow's own ID setting on the component, not a prop: `#links` can't reach an id inside a shadow root |
 | Heading text/tag/size · Show | Heading props |
 | Text · size · weight · alignment · font family · decoration | Text props |
 | RIch text *(sic)* · align · colour | Rich text props |
@@ -33,6 +33,21 @@ Extra-heading block (22 props — a section header hidden inside a section; make
 
 ## Needs a decision before migration
 corners-per-side · border-per-side · image `object-fit` (Standard vs Fill & cover) · mobile-specific image + breakpoint visibility · button `Target` · Multiple-buttons layout (now: Flex).
+
+## Exact v1 button (measured 2026-12-25 on CPSN, JO and RIAA)
+Migrations must be exact clones. Set on the v3 Button:
+| v1 | v3 |
+|---|---|
+| structure, wrapping, height | `Layout: classic` |
+| Text N | `text-alt-N` (v3's `text-N` starts from the other colour of the pair) |
+| Short · Wider · Corners Circle | `short-classic` · `wider-classic` · Corners `full` |
+| Text size (e.g. xxsmall) | `Text size`, same name |
+| Weight inherit | `normal` when the site's body text is 400 (v3's inherit is the paragraph weight) |
+| filled hover | `Hover: swap` |
+| icon | `Icon size: site`, `Icon weight: 0`; an icon before the text goes in `Before text` |
+
+Then read the site's head code for v1 tweaks and copy the numbers: `[lib=icon] --icon_element-margin-top` → `Icon offset em` (JO, CPSN: -0.25); margin-top on `.text-colour` → `Text offset rem` (CPSN: -0.2); `a { line-height }` → `Line height` (JO, CPSN: 0.75).
+A v1 row can hold a hidden third item, which doubles its gap: compare rows at tablet width and pick a `spacer-*` gap if needed.
 
 ## Migration procedure
 1. Read the v1 instance's props → manifest.

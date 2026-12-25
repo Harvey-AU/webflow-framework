@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { tokenValue, type SpacerOption } from "@/src/tokens";
+import { Css } from "./Css";
 
 /**
  * v3 Spacer — explicit space between blocks, visible in the tree (Stack's
@@ -32,7 +33,7 @@ export function Spacer({ size = "small", sizeMobileL = "inherit", axis = "vertic
   } as CSSProperties;
   return (
     <div className={axis === "horizontal" ? "sp-x" : "sp-y"} style={style} aria-hidden="true">
-      <style>{SPACER_CSS}</style>
+      <Css css={SPACER_CSS} />
     </div>
   );
 }
