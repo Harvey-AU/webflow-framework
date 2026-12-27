@@ -10,7 +10,10 @@ src/tokens/index.ts           ← only code that turns a token into CSS (tokenVa
 src/components/<Name>.tsx     ← pure React block. No Webflow imports, props-only
 src/webflow-components/<Name>.webflow.tsx  ← declaration (props, group, description)
 preview/<name>.html + .tsx    ← local harness, npm run dev:preview, port 4000
+clients/<client>/<Name>.tsx + .webflow.tsx  ← one-off blocks for one client, own library
 ```
+
+- `src/` is core: identical for every client. `clients/<client>/` is only for one-off blocks, never a client version of a core block; when a second client needs one, move it to core. Start a block with `npm run add -- <client> <Name>` and publish with `npm run ship -- <client>` (README, "Libraries").
 
 - v3 components use Designer group **"Harvey v3"** so they never mix with Kaytetye entries in the Add panel.
 - File name = component name exactly (`Container.tsx`, not `container.tsx`).
@@ -65,5 +68,5 @@ Only with verified entries: query the variable on the library site first (`query
 2. Preview harness exercises every axis + the second theme scope (variables-only re-skin).
 3. `npm run typecheck` + esbuild bundle clean.
 4. Looked at in the browser (dev:preview) against the design.
-5. `npm run import`, then verified on canvas in the Designer.
+5. `npm run ship -- core` (or the client), then verified on canvas in the Designer.
 6. Anything learned → this skill, same turn.

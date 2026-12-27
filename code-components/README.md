@@ -7,24 +7,51 @@ Separate npm project - nothing to do with the CDN build in the repo root.
 
 ```bash
 npm install
-npm run dev     # http://localhost:4000
+npm run dev:preview     # http://localhost:4000
 ```
 
 Renders the home page at `/`, and the theme-collection page at `/words.html`, with React, no Webflow account needed.
-`npm run dev` runs the Tailwind watcher and esbuild together.
+`npm run dev:preview` runs the Tailwind watcher and esbuild together.
 
-## Import into a Webflow workspace
+## Libraries
+
+| Library | Lives in | Installed on |
+| --- | --- | --- |
+| Core: Component Library V3 | `src/` | every v3 site |
+| Client: `<Client> Custom` | `clients/<client>/` | that client's site only |
+
+Core is identical for every client. A client folder is only for one-off blocks, never a client version of a core block.
+If a second client needs a block, move it to core.
 
 ```bash
-npm run import  # webflow devlink import
+npm run ship                                          # list the libraries
+npm run add -- caf ResourceFilter                     # start a block
+npm run ship -- caf --build                           # check it builds, publishes nothing
+npm run ship -- caf                                   # publish to Harvey
+npm run ship -- caf --sandbox                         # publish to Harvey Sandbox instead
+npm run add -- climate-council --name "Climate Council"   # new client
 ```
 
-Needs a real terminal - the CLI turns on `--no-input` inside agent shells and skips the prompts that mint the library id.
-First run opens a browser to authorise a workspace, then writes the library `id` into `webflow.json`.
-Watch the "Ready to share ... with \<workspace\>?" line: that is the only place the target workspace is named.
+The first time a client library is published, install it on the client's site: Designer > Libraries.
+After that, each `ship` shows up there as an update.
 
-Requires Node 22.13+, and a workspace on Freelancer plan or higher (or the site on Business plan or higher).
-On a free workspace the library uploads fine but the Designer refuses to install it.
+- Client blocks can use core: `import { Button } from "@/src/components/Button"`. The code is copied in when you publish,
+  so after changing core, ship the clients that use the changed part too.
+- **Never change a published library `id` or rename a published block file.** Webflow would treat it as a new library or
+  a new block, and the ones already on the site stop updating.
+
+### Logging in
+
+A login covers one workspace, and Webflow publishes to it without asking. `ship` checks it first and stops if it is the
+wrong one. To switch, run this in a real terminal, not an agent session, and pick the workspace in the browser:
+
+```bash
+npx webflow auth login --force
+```
+
+`npm run dev` also publishes core on every save. Use `npm run dev:preview` to only preview.
+
+Requires Node 22.13+.
 
 ## Components
 

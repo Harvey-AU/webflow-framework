@@ -1,0 +1,11 @@
+{
+  "library": {
+    "name": "CAF Custom",
+    "id": "harvey-caf-custom",
+    "description": "One-off blocks for CAF. Shared blocks are in Component Library V3.",
+    "components": [
+      "./**/*.webflow.tsx"
+    ],
+    "bundleConfig": "../../webpack.webflow.cjs"
+  }
+}

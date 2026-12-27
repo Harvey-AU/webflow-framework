@@ -1,0 +1,11 @@
+{
+  "library": {
+    "name": "JO Custom",
+    "id": "harvey-jo-custom",
+    "description": "One-off blocks for JO. Shared blocks are in Component Library V3.",
+    "components": [
+      "./**/*.webflow.tsx"
+    ],
+    "bundleConfig": "../../webpack.webflow.cjs"
+  }
+}

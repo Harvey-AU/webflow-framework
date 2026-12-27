@@ -12,5 +12,5 @@
     "baseUrl": ".",
     "paths": { "@/*": ["./*"] }
   },
-  "include": ["src", "preview"]
+  "include": ["src", "clients", "preview"]
 }
