@@ -18,6 +18,20 @@ export const DECORATION_OPTIONS = [
 ] as const;
 export type DecorationOption = (typeof DECORATION_OPTIONS)[number];
 
+export const MAX_LINES_OPTIONS = ["no-limit", "1-line", "2-lines", "3-lines", "4-lines", "5-lines"] as const;
+export type MaxLinesOption = (typeof MAX_LINES_OPTIONS)[number];
+
+/** Clamp styles for a max-lines option; undefined for "no-limit". */
+export function maxLinesStyle(option: MaxLinesOption): CSSProperties | undefined {
+  if (option === "no-limit") return undefined;
+  return {
+    display: "-webkit-box",
+    WebkitBoxOrient: "vertical",
+    WebkitLineClamp: parseInt(option, 10),
+    overflow: "hidden",
+  };
+}
+
 /** Static rules shared by every text-bearing component. */
 export const TYPE_CSS = `
 .t { margin: 0; }

@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { tokenValue, type CornersOption } from "@/src/tokens";
+import { Css } from "./Css";
 
 /**
  * v3 Image. Surface decided 2026-09-13: no Alt prop (alt rides on the asset
@@ -72,7 +73,7 @@ export type ImageProps = {
  */
 const WEBFLOW_PLACEHOLDER = /plugins\/Basic\/assets\/placeholder/;
 
-function realSrc(asset?: { src: string }): string | undefined {
+export function realSrc(asset?: { src: string }): string | undefined {
   const src = asset?.src;
   if (!src || WEBFLOW_PLACEHOLDER.test(src)) return undefined;
   return src;
@@ -142,7 +143,7 @@ export function Image({
   if (!mobileSrc) {
     return (
       <div style={{ display: "contents" }}>
-        <style>{IMG_CSS}</style>
+        <Css css={IMG_CSS} />
         <img className="img" src={image.src} alt={image.alt ?? ""} loading={loading} style={style} />
       </div>
     );
@@ -153,10 +154,7 @@ export function Image({
   const { display: _display, ...shared } = style;
   return (
     <div style={{ display: "contents" }}>
-      <style>
-        {IMG_CSS}
-        {IMG_SWAP_CSS}
-      </style>
+      <Css css={IMG_CSS + IMG_SWAP_CSS} />
       <img className="img img-d" src={image.src} alt={image.alt ?? ""} loading={loading} style={shared} />
       <img className="img img-m" src={mobileSrc} alt={imageMobile?.alt ?? image.alt ?? ""} loading={loading} style={shared} />
     </div>

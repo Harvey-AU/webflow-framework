@@ -31,7 +31,7 @@ tiny xxxsmall xxsmall xsmall small medium large xlarge xxlarge xxxlarge huge xhu
 ## Colour
 **Primitives** `--_colour-primitive---brand--{1..6}`, `--_colour-primitive---neutral--{white,black,neutral,lightest,darkest}`
 **Semantic button layer** `--_colour-semantic-button---{standard|button-1..10}--{background,text,current-background,current-text,hover-background,hover-text}` (66 variables)
-→ Button/Tag colour options (44): `standard` · `colour-1…10` (filled) · `outline-1…10` · `outline-no-fill-1…3` · `hover-1…10` (starts in the hover pair) · `text-1…10` (no fill or border)
+→ Button/Tag colour options (44, plus Button's `text-alt-1…10` for v1's Text N): `standard` · `colour-1…10` (filled) · `outline-1…10` · `outline-no-fill-1…3` · `hover-1…10` (starts in the hover pair) · `text-1…10` (no fill or border)
 `current-*` are unused — they look like nav "current page" states.
 
 ## Button sizing
@@ -45,6 +45,7 @@ Also in the collection: `--_sizing-button---rich-text--margin-{top,right,bottom}
 
 ## Layout
 **Container widths** `--_sizing-general---container--{small,medium,large}` (48/80/120rem) + `full`
+**Max widths** `--_sizing-general---max-width--{v}`: none(literal) xxxxtiny xxxtiny xxtiny xtiny tiny xxxsmall xxsmall xsmall small medium large xlarge xxlarge custom-1 custom-2 custom-3 (Stack `Max width`)
 **Gutters** `--_sizing-general---gutters--{standard,none}` (2.5rem)
 **Columns**: one · two-50-50 · two-60-40 · two-40-60 · two-66-33 · two-33-66 · two-70-30 · two-30-70 · three · four · five · six (five/six added 2026-09-15 as repeat literals; + `inherit` for breakpoint axes)
 **Breakpoints**: tablet ≤991 · mobile-L ≤767 · mobile-P ≤479 (desktop base; 1920+ exists)

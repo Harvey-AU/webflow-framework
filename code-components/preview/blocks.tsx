@@ -3,6 +3,7 @@ import { Heading } from "../src/components/Heading";
 import { Text } from "../src/components/Text";
 import { Icon } from "../src/components/Icon";
 import { Button } from "../src/components/Button";
+import { BackgroundImage } from "../src/components/BackgroundImage";
 import { Tag } from "../src/components/Tag";
 import { Image } from "../src/components/Image";
 import { RichText } from "../src/components/RichText";
@@ -62,6 +63,29 @@ function App() {
         <Button text="text-4" colour="text-4" icon="arrow-stem-right" />
         <Button text="pill" colour="colour-2" corners="full" />
         <Button text="short, default no icon" size="short" />
+      </div>
+
+      <h2>Button — old library look</h2>
+      <p className="note">Classic layout, swap hover, icon as drawn. Tab to it: the focus ring takes the page's text colour.</p>
+      <div className="frame row">
+        <Button text="standard for comparison" icon="arrow-stem-right" />
+        <Button text="classic + swap" layout="classic" hover="swap" icon="arrow-stem-right" iconSize="site" iconWeight={0} />
+        <Button text="icon before" layout="classic" iconBefore="arrow-stem-right" />
+        <Button text="text-alt-2" layout="classic" colour="text-alt-2" />
+        <Button text="short-classic" layout="classic" size="short-classic" />
+        <Button text="wider-classic" layout="classic" size="wider-classic" textSize="large" weight="bold" />
+      </div>
+      <div className="frame" style={{ width: 180 }}>
+        <Button text="A long label that wraps onto lines" layout="classic" icon="arrow-stem-right" />
+      </div>
+
+      <h2>Background Image — nested heights stay separate</h2>
+      <div className="frame">
+        <BackgroundImage image={{ src: IMG }} overlay="brand-1" overlayOpacity="50">
+          <BackgroundImage minHeight={0} image={{ src: IMG }}>
+            <Text text="Min height 0 inside 480: only as tall as this line." />
+          </BackgroundImage>
+        </BackgroundImage>
       </div>
 
       <h2>Tag</h2>

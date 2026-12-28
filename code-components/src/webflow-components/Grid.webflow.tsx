@@ -1,7 +1,7 @@
 import { declareComponent } from "@webflow/react";
 import { props } from "@webflow/data-types";
 import { HiddenPlaceholder } from "./HiddenPlaceholder";
-import { Grid, type GridProps } from "@/src/components/Grid";
+import { Grid, GRID_WIDTH_OPTIONS, type GridProps } from "@/src/components/Grid";
 import { tokenOptions } from "@/src/tokens";
 
 /**
@@ -83,6 +83,13 @@ export default declareComponent(DeclaredGrid, {
       group: "Layout",
       options: tokenOptions("alignment"),
       defaultValue: "center",
+    }),
+    width: props.Variant({
+      name: "Width",
+      group: "Layout",
+      options: [...GRID_WIDTH_OPTIONS],
+      defaultValue: "100",
+      tooltip: "Width of the grid itself as a % of its parent. None = no width set.",
     }),
     children: props.Slot({ name: "Content" }),
   },

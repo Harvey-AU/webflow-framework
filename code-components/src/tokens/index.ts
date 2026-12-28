@@ -34,6 +34,7 @@ export type GuttersOption = TokenOption<"gutters">;
 export type CornersOption = TokenOption<"corners">;
 export type BorderOption = TokenOption<"border">;
 export type ContainerWidthOption = TokenOption<"container">;
+export type MaxWidthTokenOption = TokenOption<"maxWidth">;
 export type ColumnsOption = TokenOption<"columns">;
 export type AlignmentOption = TokenOption<"alignment">;
 export type WeightOption = TokenOption<"weight">;

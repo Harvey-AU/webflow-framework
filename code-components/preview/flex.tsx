@@ -36,6 +36,20 @@ createRoot(document.getElementById("root")!).render(
       </Flex>
     </div>
 
+    <h2>Justify space-between · Gap spacer-small, mobile L tiny</h2>
+    <p className="note">The second row's gap shrinks below 767px.</p>
+    <div className="frame">
+      <Flex justify="space-between">
+        <Btn label="left" />
+        <Btn label="right" />
+      </Flex>
+      <div style={{ height: 12 }} />
+      <Flex gap="spacer-small" gapMobileL="tiny">
+        <Btn label="one" />
+        <Btn label="two" />
+      </Flex>
+    </div>
+
     <h2>Wrap on vs off (default), gap tiny — 12 items</h2>
     <p className="note">First row wraps onto new lines; second (default no-wrap) squeezes on one line.</p>
     <div className="frame">

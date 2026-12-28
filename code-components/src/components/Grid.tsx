@@ -5,6 +5,7 @@ import {
   type GapOption,
   type AlignmentOption,
 } from "@/src/tokens";
+import { Css } from "./Css";
 
 /**
  * v3 Grid — CSS grid with responsive column and direction axes.
@@ -24,6 +25,8 @@ import {
 export type GridDirection = "standard" | "reverse";
 export type GridDirectionOverride = GridDirection | "inherit";
 export type GridColumnsOverride = ColumnsOption | "inherit";
+export const GRID_WIDTH_OPTIONS = ["none", "50", "75", "100"] as const;
+export type GridWidth = (typeof GRID_WIDTH_OPTIONS)[number];
 
 export type GridProps = {
   columns?: ColumnsOption;
@@ -35,6 +38,8 @@ export type GridProps = {
   directionTablet?: GridDirectionOverride;
   directionMobileL?: GridDirectionOverride;
   valign?: AlignmentOption;
+  /** Width of the grid itself, as a % of its parent. */
+  width?: GridWidth;
   children?: ReactNode;
 };
 
@@ -44,7 +49,7 @@ export type GridProps = {
 const GRID_CSS = `
 .grid {
   display: var(--disp, grid);
-  width: 100%;
+  width: var(--w);
   grid-template-columns: var(--cols);
   flex-direction: column-reverse;
   direction: var(--dir, ltr);
@@ -102,6 +107,7 @@ export function Grid({
   directionTablet = "inherit",
   directionMobileL = "inherit",
   valign = "center",
+  width = "100",
   children,
 }: GridProps) {
   const colsT = columnsTablet === "inherit" ? columns : columnsTablet;
@@ -129,6 +135,8 @@ export function Grid({
     tier.flex ? "stretch" : tokenValue("alignment", valign);
 
   const style = {
+    // Always set: custom properties inherit into a nested Grid.
+    "--w": width === "none" ? "auto" : `${width}%`,
     columnGap: tokenValue("gap", columnGap),
     rowGap: tokenValue("gap", rowGap),
     "--ai": align(base),
@@ -137,17 +145,17 @@ export function Grid({
     "--cols": tokenValue("columns", base.cols),
     "--cols-t": tokenValue("columns", t.cols),
     "--cols-ml": tokenValue("columns", ml.cols),
-    ...(base.rtl && { "--dir": "rtl" }),
-    ...(base.flex && { "--disp": "flex" }),
-    ...(t.rtl && { "--dir-t": "rtl" }),
-    ...(t.flex && { "--disp-t": "flex" }),
-    ...(ml.rtl && { "--dir-ml": "rtl" }),
-    ...(ml.flex && { "--disp-ml": "flex" }),
+    "--dir": base.rtl ? "rtl" : "ltr",
+    "--dir-t": t.rtl ? "rtl" : "ltr",
+    "--dir-ml": ml.rtl ? "rtl" : "ltr",
+    "--disp": base.flex ? "flex" : "grid",
+    "--disp-t": t.flex ? "flex" : "grid",
+    "--disp-ml": ml.flex ? "flex" : "grid",
   } as CSSProperties;
 
   return (
     <div className="grid" style={style}>
-      <style>{GRID_CSS}</style>
+      <Css css={GRID_CSS} />
       {children}
     </div>
   );

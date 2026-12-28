@@ -21,6 +21,12 @@ export default declareComponent(DeclaredStack, {
       options: tokenOptions("alignment"),
       defaultValue: "stretch",
     }),
+    maxWidth: props.Variant({
+      name: "Max width",
+      options: tokenOptions("maxWidth"),
+      defaultValue: "none",
+      tooltip: "Caps the stack's width using the site's max-width variables. None = no cap.",
+    }),
     children: props.Slot({ name: "Content" }),
   },
 });
