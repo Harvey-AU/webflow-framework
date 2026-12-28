@@ -11,9 +11,9 @@ function runImport() {
   running = true;
   console.log(`\n[watch-import] ${new Date().toLocaleTimeString()} importing...`);
   const child = spawn(
-    "npx",
-    ["webflow", "devlink", "import", "--no-input", "--skip-update-check", ...process.argv.slice(2)],
-    { stdio: "inherit", shell: process.platform === "win32" },
+    process.execPath,
+    ["scripts/ship.mjs", "core", ...process.argv.slice(2)],
+    { stdio: "inherit" },
   );
   child.on("exit", (code) => {
     running = false;

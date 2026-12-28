@@ -1,0 +1,11 @@
+{
+  "library": {
+    "name": "Kaytetye Custom",
+    "id": "harvey-kaytetye-custom",
+    "description": "One-off blocks for Kaytetye. Shared blocks are in Component Library V3.",
+    "components": [
+      "./**/*.webflow.tsx"
+    ],
+    "bundleConfig": "../../webpack.webflow.cjs"
+  }
+}
