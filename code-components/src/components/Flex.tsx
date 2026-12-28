@@ -15,10 +15,13 @@ import { Css } from "./Css";
  * CAF still has it saved on its rows, so it stays selectable and maps to
  * Justify until those rows are switched. Then delete it here.
  */
-type FlexGapSize = GapOption | `spacer-${SpacerOption}`;
+type SpacerGap = Exclude<SpacerOption, "zero">; // Gap has its own zero
+type FlexGapSize = GapOption | `spacer-${SpacerGap}`;
 const GAP_SIZES: FlexGapSize[] = [
   ...tokenOptions("gap"),
-  ...tokenOptions("spacer").map((s) => `spacer-${s}` as const),
+  ...tokenOptions("spacer")
+    .filter((s): s is SpacerGap => s !== "zero")
+    .map((s) => `spacer-${s}` as const),
 ];
 export type FlexGap = FlexGapSize | "space-between";
 export const FLEX_GAP_OPTIONS: FlexGap[] = [...GAP_SIZES, "space-between"];
@@ -82,7 +85,7 @@ const JUSTIFY: Record<FlexJustify, string> = {
 
 const gapSize = (option: FlexGapSize) =>
   option.startsWith("spacer-")
-    ? tokenValue("spacer", option.slice("spacer-".length) as SpacerOption)
+    ? tokenValue("spacer", option.slice("spacer-".length) as SpacerGap)
     : tokenValue("gap", option as GapOption);
 
 export function Flex({

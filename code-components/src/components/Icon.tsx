@@ -42,7 +42,8 @@ export type IconProps = {
 
 const ICON_CSS = `
 .icn { display: inline-block; height: var(--icn-h); vertical-align: middle; line-height: 0; }
-.icn svg { height: 100%; width: auto; display: inline; }
+.icn svg { height: 100%; display: inline; }
+.icn:not(.icn-box) svg { width: auto; }
 .icn-sw svg * { stroke-width: var(--icn-sw); }
 .icn-box { width: var(--icn-w); }
 .icn-box svg { width: 100%; }
@@ -73,10 +74,10 @@ export function Icon({
   const className = ["icn", weight > 0 && "icn-sw", boxed && "icn-box", custom && "icn-mask"].filter(Boolean).join(" ");
   if (!svg) {
     return (
-      <>
+      // Css goes inside: the Designer draws a 75px box around an empty root child.
+      <span className={className} style={style} aria-hidden="true">
         <Css css={ICON_CSS} />
-        <span className={className} style={style} aria-hidden="true" />
-      </>
+      </span>
     );
   }
   return (

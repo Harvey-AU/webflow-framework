@@ -49,7 +49,6 @@ export type GridProps = {
 const GRID_CSS = `
 .grid {
   display: var(--disp, grid);
-  /* --w unset (Width: none) leaves width at its initial value. */
   width: var(--w);
   grid-template-columns: var(--cols);
   flex-direction: column-reverse;
@@ -136,7 +135,8 @@ export function Grid({
     tier.flex ? "stretch" : tokenValue("alignment", valign);
 
   const style = {
-    ...(width !== "none" && { "--w": `${width}%` }),
+    // Always set: custom properties inherit into a nested Grid.
+    "--w": width === "none" ? "auto" : `${width}%`,
     columnGap: tokenValue("gap", columnGap),
     rowGap: tokenValue("gap", rowGap),
     "--ai": align(base),
@@ -145,12 +145,12 @@ export function Grid({
     "--cols": tokenValue("columns", base.cols),
     "--cols-t": tokenValue("columns", t.cols),
     "--cols-ml": tokenValue("columns", ml.cols),
-    ...(base.rtl && { "--dir": "rtl" }),
-    ...(base.flex && { "--disp": "flex" }),
-    ...(t.rtl && { "--dir-t": "rtl" }),
-    ...(t.flex && { "--disp-t": "flex" }),
-    ...(ml.rtl && { "--dir-ml": "rtl" }),
-    ...(ml.flex && { "--disp-ml": "flex" }),
+    "--dir": base.rtl ? "rtl" : "ltr",
+    "--dir-t": t.rtl ? "rtl" : "ltr",
+    "--dir-ml": ml.rtl ? "rtl" : "ltr",
+    "--disp": base.flex ? "flex" : "grid",
+    "--disp-t": t.flex ? "flex" : "grid",
+    "--disp-ml": ml.flex ? "flex" : "grid",
   } as CSSProperties;
 
   return (

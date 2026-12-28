@@ -77,7 +77,7 @@ export default declareComponent(DeclaredButton, {
       options: [...BUTTON_LAYOUT_OPTIONS],
       defaultValue: "standard",
       tooltip:
-        "Standard centres the text and icon in a row. Classic is the old library's build: the icon follows the last word when the text wraps.",
+        "Standard centres the text and icon in a row. Classic is the old library's build: the icon is part of the text line and wraps with it.",
     }),
     textOffset: props.Number({
       name: "Text offset rem",

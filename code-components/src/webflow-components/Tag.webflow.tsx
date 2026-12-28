@@ -6,6 +6,10 @@ import { BUTTON_COLOUR_OPTIONS, BUTTON_SIZE_OPTIONS } from "@/src/components/But
 import { GLYPH_NAMES } from "@/src/icons/glyphs";
 import { tokenOptions } from "@/src/tokens";
 
+// The Button-only options that reproduce v1 buttons stay out of Tag.
+const TAG_COLOURS = BUTTON_COLOUR_OPTIONS.filter((c) => !c.startsWith("text-alt-"));
+const TAG_SIZES = BUTTON_SIZE_OPTIONS.filter((s) => !s.endsWith("-classic"));
+
 function DeclaredTag({ show = true, ...rest }: TagProps & { show?: boolean }) {
   if (!show) return <HiddenPlaceholder />;
   return <Tag {...rest} />;
@@ -21,13 +25,13 @@ export default declareComponent(DeclaredTag, {
     colour: props.Variant({
       name: "Colour",
       group: "Style",
-      options: BUTTON_COLOUR_OPTIONS,
+      options: TAG_COLOURS,
       defaultValue: "standard",
     }),
     size: props.Variant({
       name: "Size",
       group: "Style",
-      options: [...BUTTON_SIZE_OPTIONS],
+      options: TAG_SIZES,
       defaultValue: "standard",
     }),
     corners: props.Variant({

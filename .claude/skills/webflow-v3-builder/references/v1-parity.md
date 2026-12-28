@@ -17,11 +17,12 @@ Source: a fresh read of `Library | Text Image` (142 props + 2 slots) during the 
 | Button text/link/colour/size/corners · Button 2 | Button ×2 |
 | Image · alt · ratio · corners · max width · position | Image props |
 | Spacer sizes · Show spacer ×4 | Spacer instances |
+| Background image | Background Image block around the Container |
 
 ## Consolidated
 - 6 separate v1 image components (image, with-link, all-breakpoints, breakpoint-control…) → **one** Image with props.
 - ~35 `u_*` utility components → variant options. Each was a wrapper div per use with **zero CSS of its own**.
-- Button text size/weight/family/decoration → inherited from the nested Text label.
+- Button text family/decoration → inherited from the nested Text label. Text size and Weight are Button settings.
 
 ## Corrected (v1 was wrong)
 - Spacer offered sizes with **no token behind them** (xxlarge/huge/xhuge) — silently zero.
@@ -29,7 +30,7 @@ Source: a fresh read of `Library | Text Image` (142 props + 2 slots) during the 
 - `Image - Format` (archive) and `Line style` were mis-grouped; `Caption - text alignment` actually drives image alignment.
 
 ## Deliberately dropped — flag, never silently drop
-Extra-heading block (22 props — a section header hidden inside a section; make it a composition if wanted) · Card/Container width (parent grid's job) · image caption (5) · background image (4) · horizontal lines (4 + line-over-image) · button text-separator / 2nd text / text gap · `Custom style` escape hatch · Container left-right padding (redundant with gutters) · gutter overrides · content max width · container position.
+Extra-heading block (22 props — a section header hidden inside a section; make it a composition if wanted) · Card/Container width (parent grid's job) · image caption (5) · horizontal lines (4 + line-over-image) · button text-separator / 2nd text / text gap · `Custom style` escape hatch · Container left-right padding (redundant with gutters) · gutter overrides · content max width · container position.
 
 ## Needs a decision before migration
 corners-per-side · border-per-side · image `object-fit` (Standard vs Fill & cover) · mobile-specific image + breakpoint visibility · button `Target` · Multiple-buttons layout (now: Flex).
@@ -51,7 +52,7 @@ A v1 row can hold a hidden third item, which doubles its gap: compare rows at ta
 
 ## Migration procedure
 1. Read the v1 instance's props → manifest.
-2. Map variant uuid → name → v3 option **by name** (names match tokens by design).
+2. Map variant uuid → name → v3 option **by name** (names match tokens by design). Buttons use the table above instead: v1 `Short`, `Wider` and `Text N` have a different v3 name.
 3. Insert v3 section; set props in batched calls (≤10).
 4. Anything in "dropped" or "needs a decision" gets **flagged to the human**, not dropped quietly.
 5. Remove v1 → read-back diff → snapshot → publish → parse published HTML for content equality.
