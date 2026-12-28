@@ -906,7 +906,6 @@
         "xxlarge",
         "huge",
         "xhuge",
-        "spacer-zero",
         "spacer-xtiny",
         "spacer-tiny",
         "spacer-xxxsmall",
@@ -938,7 +937,6 @@
         "xxlarge",
         "huge",
         "xhuge",
-        "spacer-zero",
         "spacer-xtiny",
         "spacer-tiny",
         "spacer-xxxsmall",
@@ -1652,17 +1650,7 @@
         "text-7",
         "text-8",
         "text-9",
-        "text-10",
-        "text-alt-1",
-        "text-alt-2",
-        "text-alt-3",
-        "text-alt-4",
-        "text-alt-5",
-        "text-alt-6",
-        "text-alt-7",
-        "text-alt-8",
-        "text-alt-9",
-        "text-alt-10"
+        "text-10"
       ]
     },
     "Size": {
@@ -1674,9 +1662,7 @@
         "short",
         "wider",
         "no-side-padding",
-        "no-padding",
-        "short-classic",
-        "wider-classic"
+        "no-padding"
       ]
     },
     "Corners": {

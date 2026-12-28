@@ -167,9 +167,11 @@ ${HOVER_CSS}`;
    carries colour and padding, so a link stretched or shrunk by its parent
    behaves as v1's did. .btn-l keeps the page's inherited font as its line
    strut, .btn-w is middle-aligned on that line, and the icon is inline after
-   the last word, so it follows the text when the label wraps. */
+   the last word, so it follows the text when the label wraps. The link's own
+   colour only shows in its focus ring. */
 const CLASSIC_CSS = `
 .btn-classic {
+  color: inherit;
   display: inline-block;
   vertical-align: top;
   width: fit-content;

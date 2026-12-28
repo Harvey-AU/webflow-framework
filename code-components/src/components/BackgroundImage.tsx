@@ -80,11 +80,13 @@ export function BackgroundImage({
   overlayOpacity = "50",
   children,
 }: BackgroundImageProps) {
+  const minH = minHeight > 0 ? `${minHeight}px` : "auto";
   const style = {
     "--bg-jc": ALIGN[align],
     "--bg-pos": focal,
-    ...(minHeight > 0 && { "--bg-mh": `${minHeight}px` }),
-    ...(minHeightMobile > 0 && { "--bg-mh-m": `${minHeightMobile}px` }),
+    // Both always set: custom properties inherit into a nested Background Image.
+    "--bg-mh": minH,
+    "--bg-mh-m": minHeightMobile > 0 ? `${minHeightMobile}px` : minH,
   } as CSSProperties;
   const mobileSrc = realSrc(imageMobile);
   // React 18 only knows the lowercase attribute; its types don't list it.
