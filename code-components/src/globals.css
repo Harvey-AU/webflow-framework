@@ -1,18 +1,10 @@
-@import "tailwindcss";
+/* Only v3's own files are scanned for classes, so every client gets the same stylesheet. */
+@import "tailwindcss" source(none);
+@source "./components";
+@source "./webflow-components";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
-
-/* Kaytetye design tokens, from the Figma. */
-@theme inline {
-  --color-country: #a33f1f;
-  --color-country-deep: #903f20;
-  --color-cream: #fffaee;
-  --color-sky: #c3e3ff;
-  --color-sky-soft: #c8eaff;
-  --font-display: "VC Henrietta Trial", "Fraunces", Georgia, "Times New Roman", serif;
-  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-}
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);

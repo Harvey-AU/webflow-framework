@@ -1,0 +1,13 @@
+@import "../../src/globals.css";
+@source ".";
+
+/* Kaytetye design tokens, from the Figma. */
+@theme inline {
+  --color-country: #a33f1f;
+  --color-country-deep: #903f20;
+  --color-cream: #fffaee;
+  --color-sky: #c3e3ff;
+  --color-sky-soft: #c8eaff;
+  --font-display: "VC Henrietta Trial", "Fraunces", Georgia, "Times New Roman", serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}

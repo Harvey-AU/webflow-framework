@@ -4,14 +4,14 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { clientsDir, fail, loadLibraries } from "./libraries.mjs";
+import { clientsDir, fail, loadLibraries, newLibrary, root } from "./libraries.mjs";
 
 const { positionals, values } = parseArgs({ allowPositionals: true, options: { name: { type: "string" } } });
 const [client, block] = positionals;
 
 if (!client) fail('Usage: npm run add -- <client> [BlockName] [--name "Client name"]');
-if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(client) || client === "core") {
-  fail(`"${client}" can't be a client folder. Use lowercase words joined with "-". Core blocks go in src/.`);
+if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(client) || client === "all") {
+  fail(`"${client}" can't be a client folder. Use lowercase words joined with "-".`);
 }
 if (block && !/^[A-Z][A-Za-z0-9]*$/.test(block)) fail(`"${block}" can't be a block name. Write it like ResourceFilter.`);
 
@@ -21,13 +21,7 @@ const manifest = join(dir, "webflow.json");
 if (!existsSync(manifest)) {
   if (!values.name) fail(`There is no client "${client}" yet. To create it, add --name "Client name".`);
   mkdirSync(dir, { recursive: true });
-  const library = {
-    name: `${values.name} Custom`,
-    id: `harvey-${client}-custom`,
-    description: `One-off blocks for ${values.name}. Shared blocks are in Component Library V3.`,
-    components: ["./**/*.webflow.tsx"],
-    bundleConfig: "../../webpack.webflow.cjs",
-  };
+  const library = newLibrary(client, values.name);
   writeFileSync(manifest, JSON.stringify({ library }, null, 2) + "\n");
   loadLibraries();
   console.log(`✓ Client ready: clients/${client}/ (library "${library.name}", id ${library.id})`);
@@ -37,11 +31,12 @@ if (!existsSync(manifest)) {
 
 if (block) {
   const { name: libraryName } = JSON.parse(readFileSync(manifest, "utf8")).library;
-  const label = libraryName.replace(/ Custom$/, "");
+  const label = libraryName.split(" | ")[1] ?? client.toUpperCase(); // CAF's library has no client in its name yet
   const title = block.replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/([A-Z])([A-Z][a-z])/g, "$1 $2");
   const component = join(dir, `${block}.tsx`);
   const declaration = join(dir, `${block}.webflow.tsx`);
   if (existsSync(component) || existsSync(declaration)) fail(`clients/${client}/${block} already exists.`);
+  if (existsSync(join(root, "src", "webflow-components", `${block}.webflow.tsx`))) fail(`v3 already has a ${block}. Pick another name.`);
 
   writeFileSync(
     component,
@@ -80,7 +75,7 @@ function Declared${block}({ show = true, ...rest }: ${block}Props & { show?: boo
 export default declareComponent(Declared${block}, {
   name: "${title} | ${label}",
   description: "${title} for ${label}.",
-  group: "${libraryName}",
+  group: "${label}",
   props: {
     show: props.Visibility({ name: "Show", defaultValue: true }),
     text: props.Text({ name: "Text", defaultValue: "${title}" }),

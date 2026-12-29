@@ -2,7 +2,7 @@
 Settled 2026-09-11 after Container shipped and verified working in the Designer. These are the code-component-specific rules; the design vocabulary and prop rules in SKILL.md still govern.
 
 ## Where code lives
-Inside `code-components/` (the Kaytetye npm project) **for now** — deliberate: components are plain files, moving them to a dedicated v3 project later is a copy-paste plus one import. Until then:
+Inside `code-components/` **for now** — deliberate: components are plain files, moving them to a dedicated v3 project later is a copy-paste plus one import. Until then:
 
 ```
 src/tokens/tokens.json        ← THE vocabulary. Ordered option → {path}|{literal} per scale
@@ -10,10 +10,10 @@ src/tokens/index.ts           ← only code that turns a token into CSS (tokenVa
 src/components/<Name>.tsx     ← pure React block. No Webflow imports, props-only
 src/webflow-components/<Name>.webflow.tsx  ← declaration (props, group, description)
 preview/<name>.html + .tsx    ← local harness, npm run dev:preview, port 4000
-clients/<client>/<Name>.tsx + .webflow.tsx  ← one-off blocks for one client, own library
+clients/<client>/<Name>.tsx + .webflow.tsx  ← blocks for one client
 ```
 
-- `src/` is core: identical for every client. `clients/<client>/` is only for one-off blocks, never a client version of a core block; when a second client needs one, move it to core. Start a block with `npm run add -- <client> <Name>` and publish with `npm run ship -- <client>` (README, "Libraries").
+- Every client has ONE Webflow library: all of `src/` (v3) plus their `clients/<client>/` folder. `src/` is identical for every client, so never change it for one of them: a block only one client needs goes in their folder, and moves to `src/` when a second client needs it. Start a block with `npm run add -- <client> <Name>`. Publish a v3 change with `npm run ship -- all`, a client's own block with `npm run ship -- <client>` (README, "Libraries").
 
 - v3 components use Designer group **"Harvey v3"** so they never mix with Kaytetye entries in the Add panel.
 - File name = component name exactly (`Container.tsx`, not `container.tsx`).
@@ -69,5 +69,5 @@ Only with verified entries: query the variable on the library site first (`query
 2. Preview harness exercises every axis + the second theme scope (variables-only re-skin).
 3. `npm run typecheck` + esbuild bundle clean.
 4. Looked at in the browser (dev:preview) against the design.
-5. `npm run ship -- core` (or the client), then verified on canvas in the Designer.
+5. `npm run ship -- all` (or the one client, for their own block), then verified on canvas in the Designer.
 6. Anything learned → this skill, same turn.

@@ -5,17 +5,17 @@
   "tsx": true,
   "tailwind": {
     "config": "",
-    "css": "src/globals.css",
+    "css": "clients/kaytetye/globals.css",
     "baseColor": "neutral",
     "cssVariables": true,
     "prefix": ""
   },
   "iconLibrary": "lucide",
   "aliases": {
-    "components": "@/src/components",
-    "utils": "@/src/lib/utils",
-    "ui": "@/src/components/ui",
-    "lib": "@/src/lib",
-    "hooks": "@/src/hooks"
+    "components": "@/clients/kaytetye/components",
+    "utils": "@/clients/kaytetye/lib/utils",
+    "ui": "@/clients/kaytetye/ui",
+    "lib": "@/clients/kaytetye/lib",
+    "hooks": "@/clients/kaytetye/hooks"
   }
 }

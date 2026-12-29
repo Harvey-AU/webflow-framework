@@ -1,11 +1,13 @@
 {
   "library": {
-    "name": "CAF Custom",
-    "id": "harvey-caf-custom",
-    "description": "One-off blocks for CAF. Shared blocks are in Component Library V3.",
+    "name": "Component Library V3",
+    "id": "harvey-store---elliott",
+    "description": "Harvey v3 blocks, plus the blocks made for CAF.",
     "components": [
+      "../../src/webflow-components/**/*.webflow.tsx",
       "./**/*.webflow.tsx"
     ],
+    "globals": "../../src/globals.ts",
     "bundleConfig": "../../webpack.webflow.cjs"
   }
 }
