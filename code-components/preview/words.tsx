@@ -5,9 +5,9 @@ import {
   WordCatalog,
   ResourceBanner,
   SiteFooter,
-} from "../src/components";
-import { NAV_ITEMS } from "../src/config/site";
-import { FALLBACK_CATALOG } from "../src/config/fallback-catalog";
+} from "../clients/kaytetye/components";
+import { NAV_ITEMS } from "../clients/kaytetye/config/site";
+import { FALLBACK_CATALOG } from "../clients/kaytetye/config/fallback-catalog";
 
 /**
  * Local harness only. In Webflow each of these is a separate code component

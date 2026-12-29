@@ -1,11 +1,13 @@
 {
   "library": {
-    "name": "RIAA Custom",
-    "id": "harvey-riaa-custom",
-    "description": "One-off blocks for RIAA. Shared blocks are in Component Library V3.",
+    "name": "Component Library V3 | RIAA",
+    "id": "harvey-v3-riaa",
+    "description": "Harvey v3 blocks, plus the blocks made for RIAA.",
     "components": [
+      "../../src/webflow-components/**/*.webflow.tsx",
       "./**/*.webflow.tsx"
     ],
+    "globals": "../../src/globals.ts",
     "bundleConfig": "../../webpack.webflow.cjs"
   }
 }

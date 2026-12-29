@@ -1,11 +1,13 @@
 {
   "library": {
-    "name": "CPSN Custom",
-    "id": "harvey-cpsn-custom",
-    "description": "One-off blocks for CPSN. Shared blocks are in Component Library V3.",
+    "name": "Component Library V3 | CPSN",
+    "id": "harvey-v3-cpsn",
+    "description": "Harvey v3 blocks, plus the blocks made for CPSN.",
     "components": [
+      "../../src/webflow-components/**/*.webflow.tsx",
       "./**/*.webflow.tsx"
     ],
+    "globals": "../../src/globals.ts",
     "bundleConfig": "../../webpack.webflow.cjs"
   }
 }

@@ -1,5 +1,6 @@
-// Publish core or a client's library to Webflow.
-//   npm run ship -- caf             publish to Harvey
+// Publish client libraries to Webflow. Each one holds all of v3 plus the client's own blocks.
+//   npm run ship -- all             publish to every client: use this after changing v3
+//   npm run ship -- caf             publish one client: use this after changing its own blocks
 //   npm run ship -- caf --sandbox   publish to Harvey Sandbox
 //   npm run ship -- caf --build     build only, nothing is published
 //   npm run ship                    list the libraries
@@ -22,18 +23,23 @@ const libraries = loadLibraries();
 
 if (positionals.length === 0) {
   console.table(
-    Object.fromEntries(libraries.map((l) => [l.key, { library: l.name, id: l.id, blocks: l.files.length }])),
+    Object.fromEntries(
+      libraries.map((l) => [l.key, { library: l.name, id: l.id, "v3 blocks": l.v3, "own blocks": l.own, "in all": !l.onRequest }]),
+    ),
   );
-  console.log("Publish one with: npm run ship -- <name>");
+  console.log("Publish with: npm run ship -- all, or npm run ship -- <client>");
   process.exit(0);
 }
 
-const targets = positionals.map((key) => {
-  const library = libraries.find((l) => l.key === key);
-  if (!library) fail(`No library "${key}". Available: ${libraries.map((l) => l.key).join(", ")}.`);
-  if (library.files.length === 0) fail(`${key} has no blocks yet. Start one with: npm run add -- ${key} BlockName`);
-  return library;
-});
+const all = positionals.includes("all");
+if (all && positionals.length > 1) fail('Use "all" on its own, or name the clients.');
+const targets = all
+  ? libraries.filter((l) => !l.onRequest)
+  : positionals.map(
+      (key) =>
+        libraries.find((l) => l.key === key) ??
+        fail(`No client "${key}". Available: all, ${libraries.map((l) => l.key).join(", ")}.`),
+    );
 
 /** The token the CLI would use, in the CLI's own order: environment, .env, saved login. */
 function findToken() {
@@ -65,12 +71,21 @@ const workspace = values.sandbox ? WORKSPACES.sandbox : WORKSPACES.harvey;
 const env = { ...process.env };
 if (!values.build) env.WEBFLOW_API_TOKEN = await tokenFor(workspace);
 
-for (const { key, name, manifest, files } of targets) {
-  const count = `${files.length} block${files.length === 1 ? "" : "s"}`;
-  console.log(`\n${values.build ? "Building" : `Publishing to ${workspace.label}:`} ${name} (${key}, ${count})`);
-  const command = values.build ? ["bundle"] : ["import"];
-  const args = ["webflow", "devlink", ...command, "--manifest", relative(root, manifest), "--no-input", "--skip-update-check"];
+const failed = [];
+for (const { key, name, manifest, own } of targets) {
+  console.log(`\n${values.build ? "Building" : `Publishing to ${workspace.label}:`} ${name} (v3 + ${own} own block${own === 1 ? "" : "s"})`);
+  const command = values.build ? "bundle" : "import";
+  const args = ["webflow", "devlink", command, "--manifest", relative(root, manifest), "--no-input", "--skip-update-check"];
   if (values.force) args.push("--force");
   const { status } = spawnSync("npx", args, { cwd: root, env, stdio: "inherit", shell: process.platform === "win32" });
-  if (status !== 0) fail(`${name} failed.`);
+  if (status !== 0) failed.push(key);
+}
+
+// One broken client block mustn't keep the others from getting a v3 change, so
+// every client is tried and the ones left behind are named at the end.
+const done = targets.filter((l) => !failed.includes(l.key)).map((l) => l.key);
+if (done.length) console.log(`\n✓ ${values.build ? "Built" : "Published"}: ${done.join(", ")}`);
+if (failed.length) {
+  const flags = [values.sandbox && "--sandbox", values.build && "--build", values.force && "--force"].filter(Boolean);
+  fail(`${values.build ? "Didn't build" : "NOT published, still on the old version"}: ${failed.join(", ")}. Fix it, then run: npm run ship -- ${[...failed, ...flags].join(" ")}`);
 }

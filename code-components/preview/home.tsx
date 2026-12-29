@@ -6,8 +6,8 @@ import {
   FeatureCard,
   ResourceBanner,
   SiteFooter,
-} from "../src/components";
-import { NAV_ITEMS } from "../src/config/site";
+} from "../clients/kaytetye/components";
+import { NAV_ITEMS } from "../clients/kaytetye/config/site";
 
 /** Home page harness. The hero strip is a plain image - in Webflow that is a native Image block. */
 const THEMES = [

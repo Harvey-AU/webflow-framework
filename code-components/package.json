@@ -4,19 +4,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "concurrently -n preview,import -c cyan,magenta \"npm run dev:preview\" \"npm run import:watch\"",
-    "bundle": "webflow devlink bundle",
-    "add": "node scripts/add.mjs",
-    "import": "node scripts/ship.mjs core",
-    "css": "tailwindcss -i src/globals.css -o preview/dist/globals.css",
-    "import:watch": "node scripts/watch-import.mjs",
+    "dev": "npm run dev:preview",
     "dev:preview": "npm run css -- --watch & esbuild preview/home.tsx preview/words.tsx preview/container.tsx preview/grid.tsx preview/stack.tsx preview/flex.tsx preview/spacer.tsx preview/blocks.tsx preview/accordion.tsx --bundle --outdir=preview/dist --servedir=preview --serve=4000",
+    "css": "tailwindcss -i preview/preview.css -o preview/dist/globals.css",
+    "add": "node scripts/add.mjs",
     "ship": "node scripts/ship.mjs",
+    "bundle:local": "webflow devlink bundle --manifest clients/caf/webflow.json --public-path http://localhost:4000/",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "variants": "node scripts/emit-variant-options.mjs",
-    "bundle:local": "webflow devlink bundle --public-path http://localhost:4000/",
-    "test:join": "esbuild src/lib/catalog-join.test.ts --bundle --platform=node --format=cjs --outfile=/tmp/catalog-join.test.cjs --log-level=error && node /tmp/catalog-join.test.cjs",
-    "test:queries": "esbuild src/lib/queries/queries.test.ts --bundle --platform=node --format=esm --outfile=/tmp/queries.test.mjs --log-level=error && node /tmp/queries.test.mjs",
+    "test:join": "esbuild clients/kaytetye/lib/catalog-join.test.ts --bundle --platform=node --format=cjs --outfile=/tmp/catalog-join.test.cjs --log-level=error && node /tmp/catalog-join.test.cjs",
+    "test:queries": "esbuild clients/kaytetye/lib/queries/queries.test.ts --bundle --platform=node --format=esm --outfile=/tmp/queries.test.mjs --log-level=error && node /tmp/queries.test.mjs",
     "test": "npm run typecheck && npm run test:join && npm run test:queries"
   },
   "dependencies": {
@@ -45,7 +42,6 @@
     "@webflow/data-types": "^2.3.0",
     "@webflow/react": "^2.3.0",
     "@webflow/webflow-cli": "^2.7.1",
-    "concurrently": "^10.0.5",
     "esbuild": "^0.25.10",
     "typescript": "^5.6.0"
   },

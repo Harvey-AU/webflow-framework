@@ -1,11 +1,13 @@
 {
   "library": {
-    "name": "ACSI Custom",
-    "id": "harvey-acsi-custom",
-    "description": "One-off blocks for ACSI. Shared blocks are in Component Library V3.",
+    "name": "Component Library V3 | ACSI",
+    "id": "harvey-v3-acsi",
+    "description": "Harvey v3 blocks, plus the blocks made for ACSI.",
     "components": [
+      "../../src/webflow-components/**/*.webflow.tsx",
       "./**/*.webflow.tsx"
     ],
+    "globals": "../../src/globals.ts",
     "bundleConfig": "../../webpack.webflow.cjs"
   }
 }
