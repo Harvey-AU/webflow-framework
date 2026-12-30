@@ -15,6 +15,9 @@ zero tiny xxsmall xsmall small medium large xlarge xxlarge huge xhuge
 **Spacer** `--_sizing-spacer-gap---spacer--{v}` — ⚠️ **stops at xlarge**
 xtiny tiny xxxsmall xxsmall xsmall small medium large xlarge custom-1 custom-2 custom-3
 There is **no** spacer xxlarge/huge/xhuge. v2 offered them and they silently rendered zero height. Also note the spacer scale maps onto padding primitives, so spacer `medium` ≈ 5rem on the library — bigger than the name suggests.
+v3's Spacer still offers `huge`, which has no variable behind it and renders 0. Don't use it. Need an extra size on a site? Link one of its unused Spacer `custom-*` variables to the Padding size.
+
+**Links and modes** (RIAA, 2026-12-30): a linked variable gets its value where its own collection is declared. Font has phone modes, which Webflow puts on `body`. Font Rich Text has only a base mode, so it is declared on `:root`, and its link to the Font paragraph size always gives the **desktop** value. The link looks right in the Designer and is still 16px on phones. Linking again does nothing: set the block's own `Size`, or give the collection the same modes.
 
 ## Type
 **Sizes** `--_font---size--{v}` + matching `--_font---height--{v}`

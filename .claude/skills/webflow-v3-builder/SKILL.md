@@ -56,6 +56,7 @@ Text · Rich Text · Text Node (edit on canvas) · Link · Image · Number · Bo
 1. Read `references/design-tokens.md` — the corrected token scales. Several v2 carriers offered values with **no variable behind them** and silently rendered nothing. Use these lists, not intuition.
 2. Read `references/v1-parity.md` if porting — it says what each v1 prop maps to and what deliberately has no home.
 3. Write the full prop list, in order, before the first line of the component.
+4. Adding an option because v1 and v3 look different? Do the variable check in `references/v1-parity.md` first. Usually the variable already exists.
 
 ## Definition of done
 
