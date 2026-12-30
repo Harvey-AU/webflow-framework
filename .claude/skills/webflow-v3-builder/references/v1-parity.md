@@ -57,9 +57,9 @@ Both libraries run on the same variables, so a difference has a cause. Find it b
 3. **Does v1 ignore the variable?** v1 wraps small text and breadcrumbs in rows with the normal text line height, so rows are taller than their own variable says (small text about 20px instead of 16px). v3 follows the variable.
 4. **Who else uses that variable?** Change it in your own browser first and list what moves. RIAA's breadcrumb line height is only used by the breadcrumb. The xxsmall line height is also used by the footer's legal text, which got about 18px taller on phones, so that one stays.
 5. **Does the link follow the breakpoint?** See "Links and modes" in `design-tokens.md`.
-6. **Does v3 hardcode it?** Then v3 is wrong: fix it there.
+6. **Does v3 hardcode it?** Then v3 has to change, as a setting whose default is today's look, so other sites stay the same (user 2026-12-30).
 
-Compare the whole block: positions, colour and hover, not only its height. The breadcrumb's height could be matched with its variable, but v3 still put the second item 8px too far left (`gap: 0.5em` in `Breadcrumb.tsx`), the text 1.8px higher, and underlines on hover.
+Compare the whole block: positions, colour and hover, not only its height. Matching the breadcrumb's height with its variable looked like a fix, but v3's hardcoded spacing still put the second item 8px too far left. Its fixed parts became settings in PR #34; the values that match v1 are in `component-spec.md`.
 
 | v1 on RIAA | v3 |
 |---|---|
