@@ -1,7 +1,7 @@
 import { declareComponent } from "@webflow/react";
 import { props } from "@webflow/data-types";
 import { HiddenPlaceholder } from "./HiddenPlaceholder";
-import { RichText, type RichTextProps } from "@/src/components/RichText";
+import { RichText, RICH_TEXT_LINKS_OPTIONS, type RichTextProps } from "@/src/components/RichText";
 import { tokenOptions, typeSizeOptions } from "@/src/tokens";
 
 function DeclaredRichText({ show = true, ...rest }: RichTextProps & { show?: boolean }) {
@@ -39,6 +39,13 @@ export default declareComponent(DeclaredRichText, {
       group: "Style",
       options: tokenOptions("colour"),
       defaultValue: "inherit",
+    }),
+    links: props.Variant({
+      name: "Links",
+      group: "Style",
+      options: [...RICH_TEXT_LINKS_OPTIONS],
+      defaultValue: "standard",
+      tooltip: "Standard keeps the site's own link style. Underline always underlines links in the text, like the old library.",
     }),
     content: props.RichText({
       name: "Rich text",

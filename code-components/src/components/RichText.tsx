@@ -1,4 +1,4 @@
-import { useEffect, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import {
   typeSize,
   tokenValue,
@@ -23,9 +23,13 @@ import {
  *
  * Per-tag typography uses the STANDARD variables — static page CSS can't see
  * the Style prop (known gap for article-mode tags); hr styling stays
- * mode-aware through the inherited --rt-hr-* props.
+ * mode-aware through the inherited --rt-hr-* props. Links puts a class on the
+ * light DOM wrapper, because "leave the site's link style alone" can't be
+ * written as an inherited value.
  */
 export type RichTextStyle = "standard" | "article";
+export const RICH_TEXT_LINKS_OPTIONS = ["standard", "underline"] as const;
+export type RichTextLinks = (typeof RICH_TEXT_LINKS_OPTIONS)[number];
 
 export type RichTextProps = {
   content?: ReactNode;
@@ -33,6 +37,7 @@ export type RichTextProps = {
   size?: TypeSizeOption | "inherit";
   align?: TextAlignOption | "inherit";
   colour?: ColourOption;
+  links?: RichTextLinks;
 };
 
 /* Variable shorthands for fonts/rich-text.css. `face` = family/weight/
@@ -47,6 +52,7 @@ const RT_CSS = `
 ${RT} > :first-child { margin-top: 0; }
 ${RT} > :last-child { margin-bottom: 0; }
 ${RT} a:not(.button) { color: currentColor; }
+${RT}.rt-underline a:not(.button) { text-decoration: underline; }
 ${RT} hr {
   border: none;
   border-top: var(--rt-hr-w) solid var(--rt-hr-c);
@@ -94,7 +100,10 @@ export function RichText({
   size = "inherit",
   align = "inherit",
   colour = "inherit",
+  links = "standard",
 }: RichTextProps) {
+  const root = useRef<HTMLDivElement>(null);
+  const underline = links === "underline";
   useEffect(() => {
     if (document.getElementById(STYLE_ID)) return;
     const el = document.createElement("style");
@@ -102,6 +111,11 @@ export function RichText({
     el.textContent = RT_CSS;
     document.head.appendChild(el);
   }, []);
+  useEffect(() => {
+    const tree = root.current?.getRootNode();
+    if (!(tree instanceof ShadowRoot)) return;
+    for (const el of tree.host.querySelectorAll(":scope > .w-richtext[slot]")) el.classList.toggle("rt-underline", underline);
+  }, [underline]);
   const suffix = styleMode === "article" ? "-article" : "";
   const sized = size === "inherit" ? undefined : typeSize(size);
   const style = {
@@ -114,8 +128,8 @@ export function RichText({
     "--rt-hr-mb": cssVar(`sizing-spacer-gap---padding--hr-bottom${suffix}`),
   } as CSSProperties;
   return (
-    <div className="rt" style={style}>
-      <div className="w-richtext" slot="content">
+    <div className="rt" style={style} ref={root}>
+      <div className={underline ? "w-richtext rt-underline" : "w-richtext"} slot="content">
         {content}
       </div>
     </div>

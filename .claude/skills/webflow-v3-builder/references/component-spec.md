@@ -18,7 +18,7 @@ Defaults from v1 production: Columns `two-50-50`, gaps `medium`, alignment `cent
 Reverse implementation: stacked+reverse → `flex-direction: column-reverse` in the media query (any child count, gap carries); multi-column reverse → `direction: rtl` on grid + `ltr` reset on children. NEVER v1's `order: 30/20/10` hack — it silently breaks past 3 children. Verify slot-child wrapping on canvas before trusting `grid-template-columns` (v2 ledger: slot wrappers broke grids twice).
 
 ### Stack  (vertical flex column)
-Slot. `Show` · `Alignment` (stretch/start/center/end, default stretch) · `Max width` (the site's max-width scale, default none). Spacing between children comes from Spacer blocks, not a gap — deliberate, so spacing is visible in the tree.
+Slot. `Show` · `Alignment` (stretch/start/center/end, default stretch) · `Max width` (the site's max-width scale, default none) · `Height` (auto/fill, default auto; fill takes the whole grid cell and centres the content in it, for v1's centred text next to a top-aligned image: set the Grid's `Vertical alignment` to stretch). Spacing between children comes from Spacer blocks, not a gap — deliberate, so spacing is visible in the tree.
 BUILT 2026-09-13 (`src/components/Stack.tsx`).
 
 ### Flex  (row/column group, e.g. buttons or tags)
@@ -37,7 +37,7 @@ BUILT 2026-09-13 (`src/components/Flex.tsx`).
 No Font family prop (same ruling as Heading). Also used as the label inside Button and Tag, so button typography follows this component.
 
 ### Rich text
-`Show` · `Rich text` · `Style` (standard/article, default standard — v1 had two rich text modes, `.text-rich-text` vs `.text-rich-text_article`; article swaps the hr styling to the `hr-article` semantic variables. Follow that split, user 2026-09-13) · `Size` · `Align` · `Colour`
+`Show` · `Rich text` · `Style` (standard/article, default standard — v1 had two rich text modes, `.text-rich-text` vs `.text-rich-text_article`; article swaps the hr styling to the `hr-article` semantic variables. Follow that split, user 2026-09-13) · `Size` · `Align` · `Colour` · `Links` (standard/underline, default standard = the site's own link style; underline is what v1's rich text class did)
 No Decoration prop (dropped 2026-09-13 — decorating a whole rich text block underlines everything; links are styled by the content rules). No Font family prop (same ruling as Heading).
 ⚠️ The Webflow API can only write **plain** inner text to a rich text field — formatting is a manual/Designer step. Budget ~5% manual on migration.
 

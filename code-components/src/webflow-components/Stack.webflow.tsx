@@ -1,7 +1,7 @@
 import { declareComponent } from "@webflow/react";
 import { props } from "@webflow/data-types";
 import { HiddenPlaceholder } from "./HiddenPlaceholder";
-import { Stack, type StackProps } from "@/src/components/Stack";
+import { Stack, STACK_HEIGHT_OPTIONS, type StackProps } from "@/src/components/Stack";
 import { tokenOptions } from "@/src/tokens";
 
 function DeclaredStack({ show = true, ...rest }: StackProps & { show?: boolean }) {
@@ -26,6 +26,12 @@ export default declareComponent(DeclaredStack, {
       options: tokenOptions("maxWidth"),
       defaultValue: "none",
       tooltip: "Caps the stack's width using the site's max-width variables. None = no cap.",
+    }),
+    height: props.Variant({
+      name: "Height",
+      options: [...STACK_HEIGHT_OPTIONS],
+      defaultValue: "auto",
+      tooltip: "Fill takes the full height of its grid cell and centres the content in it. Set the Grid's vertical alignment to stretch.",
     }),
     children: props.Slot({ name: "Content" }),
   },
