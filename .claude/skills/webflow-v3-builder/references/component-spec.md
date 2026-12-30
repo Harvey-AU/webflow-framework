@@ -75,8 +75,10 @@ The hr defaults keep sites theming dividers through the same semantic variables 
 `Show` · `Glyph` · `Size` (… + `site` = the site's `--icon_element-height` and `--icon_<glyph>-width`, v1's box) · `Colour` · `Weight` (Number, stroke-width — user 2026-09-13: "sometimes stroke is too much". 0 = as drawn, v1's look: 12 glyphs are drawn at 1, not 1.25. Only affects stroke-based glyphs; filled glyphs ignore it — establish which are which during mask extraction and note per glyph). **All ~60 v1 glyphs ship** (user 2026-09-13 — as v1, no starter-set trim), plus `custom-1…5`, v1's per-site icons from `--icon_custom-N`; see `icons.md`. Inline SVG, names are the API.
 
 ### Breadcrumb
-`Show` · `Home text` · `Item 1 text/link` · `Item 2 show/text/link` · `Item 3 show/text/link` · `Size` · `Colour`
-v1's `e_breadcrumb` is good and reusable; port its behaviour.
+`Show` · Style: `Separator` · `Size` · `Colour` · `Hover` (underline/none) · `Separator size` · `Separator colour` · `Separator weight` · Layout: `Layout` (standard/classic) · `Gap before separator` · `Gap after separator` · `Wrap` · Home and Items 1 to 3: `Text` · `Link` (`Show` on 2 and 3)
+The defaults are the look sites already have. The `breadcrumb` options read the site's own variables: `--_colour-semantic---breadcrumb--text`, `--_colour-semantic---breadcrumb--separator` and `--_sizing-spacer-gap---padding--breadcrumb`.
+
+**Exact v1 `e_breadcrumb`** (measured on RIAA 2026-12-30, 7 pages, 5 widths): Layout `classic` · Gap before `xsmall` · Gap after `breadcrumb` · Separator size `site` · Separator weight `0` · Hover `none` · Wrap `no-wrap` · Colour and Separator colour `breadcrumb`, or the colour the old block had (RIAA's product pages: `neutral-darker`). Don't change the breadcrumb line height variable for this: `classic` gives the row its height.
 
 ## Sections (compositions) — NOT library components (layer model, 2026-09-11)
 These trees are ASSEMBLY RECIPES: built as native Designer components in the site template (boilerplate for duplicated client sites), or composed per design from library molecules. Promoted to the library only under the rule of three, as thin slot-based layouts.

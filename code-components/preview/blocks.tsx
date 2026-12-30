@@ -113,6 +113,23 @@ function App() {
           showItem2
           item2Text="Guides"
         />
+        <Breadcrumb
+          homeLink={{ href: "#" }}
+          item1Text="Classic (old library)"
+          item1Link={{ href: "#" }}
+          showItem2
+          item2Text="Guides"
+          item2Link={{ href: "#" }}
+          layout="classic"
+          gapBefore="xsmall"
+          gapAfter="breadcrumb"
+          colour="breadcrumb"
+          separatorColour="breadcrumb"
+          separatorSize="site"
+          separatorWeight={0}
+          hover="none"
+          wrap="no-wrap"
+        />
       </div>
 
       <h2>Image — ratio/fit/corners/max-width/width px (last: 200px, 100px under 767)</h2>
