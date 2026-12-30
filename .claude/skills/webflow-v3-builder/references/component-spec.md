@@ -63,7 +63,7 @@ Slot: the content, usually a Container.
 Published in v51 without being pushed; recovered 2026-12-25 (`src/components/BackgroundImage.tsx`).
 
 ### Spacer
-`Show` · `Size` (spacer scale — stops at xlarge; default small = 3rem on the library) · `Size mobile` (inherit + spacer scale, applies ≤767 — added per user 2026-09-13) · `Axis` (vertical/horizontal, default vertical)
+`Show` · `Size` (spacer scale, plus `xlarge-classic` / `huge-classic` for the old library's sizes; default small = 3rem on the library) · `Size mobile` (inherit + spacer scale, applies ≤767 — added per user 2026-09-13) · `Axis` (vertical/horizontal, default vertical)
 Resolved library values (via padding aliases, read 2026-09-13): xtiny .5 · tiny .75 · xxxsmall 1 · xxsmall 1.5 · xsmall 2 · small 3 · medium 5 · large 8 · xlarge 12 · custom-1 5 · custom-2 12 · custom-3 90 (rem).
 
 ### HorizontalLine  (build AFTER Spacer — user 2026-09-13)

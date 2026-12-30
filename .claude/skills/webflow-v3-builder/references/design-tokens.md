@@ -15,6 +15,7 @@ zero tiny xxsmall xsmall small medium large xlarge xxlarge huge xhuge
 **Spacer** `--_sizing-spacer-gap---spacer--{v}` — ⚠️ **stops at xlarge**
 xtiny tiny xxxsmall xxsmall xsmall small medium large xlarge custom-1 custom-2 custom-3
 There is **no** spacer xxlarge/huge/xhuge. v2 offered them and they silently rendered zero height. Also note the spacer scale maps onto padding primitives, so spacer `medium` ≈ 5rem on the library — bigger than the name suggests.
+`xlarge-classic` and `huge-classic` point at **padding** `xlarge` and `huge`: the variables the old library's Spacer uses for its xlarge and huge.
 
 ## Type
 **Sizes** `--_font---size--{v}` + matching `--_font---height--{v}`
