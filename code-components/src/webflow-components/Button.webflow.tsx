@@ -118,7 +118,8 @@ export default declareComponent(DeclaredButton, {
       group: "Icon",
       options: [...BUTTON_ICON_SIZE_OPTIONS],
       defaultValue: "standard",
-      tooltip: "Standard = 1.35em. Site uses the site's own icon height and width, as the old library does.",
+      tooltip:
+        "Standard = 1.35em. Site uses the site's own icon height and width, as the old library does. Site-paragraph is the same but ignores Text size: use it for old small buttons.",
     }),
     iconWeight: props.Number({
       name: "Icon weight",

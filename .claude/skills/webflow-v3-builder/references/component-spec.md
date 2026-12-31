@@ -45,7 +45,7 @@ No Decoration prop (dropped 2026-09-13 — decorating a whole rich text block un
 `Show` · Style: `Colour` (standard · colour-1…10 · outline-1…10 · outline-no-fill-1…3 · hover-1…10 · text-1…10 · text-alt-1…10) · `Size` (standard, xshort-narrow, short-narrow, short, wider, no-side-padding, no-padding, short-classic, wider-classic) · `Text size` · `Weight` · `Corners` · `Hover` · Layout: `Layout` · `Text offset rem` · `Line height` · Content: `Text` · `Link` · Icon: `Glyph` (default none) · `Before text` · `Icon size` · `Icon weight` · `Icon offset em`
 Carries its own `:focus-visible` ring (shadow DOM — page CSS can't provide it).
 Structure: a link containing a Text label — so family and decoration are inherited, not duplicated; size and weight are too unless set. Hover states come from the semantic colour layer.
-**v1 behaviour is opt-in** (user 2026-12-25: everything a setting, defaults never move — CAF is built on them). Defaults render v3's own button; `Layout: classic`, `Hover: swap`, `Icon size: site`, `Icon weight: 0`, `Text size`, `Before text`, `text-alt-N`, `short-classic`/`wider-classic` and the offsets reproduce v1. Recipe in `v1-parity.md`.
+**v1 behaviour is opt-in** (user 2026-12-25: everything a setting, defaults never move — CAF is built on them). Defaults render v3's own button; `Layout: classic`, `Hover: swap`, `Icon size: site` (`site-paragraph` when `Text size` is set), `Icon weight: 0`, `Text size`, `Before text`, `text-alt-N`, `short-classic`/`wider-classic` and the offsets reproduce v1. Recipe in `v1-parity.md`.
 
 ### Tag
 Identical styling to Button, **no link and no hover**. `Show` · `Text` · `Colour` · `Size` · `Corners`. Leaves out Button's v1-only options (`text-alt-N`, `-classic` sizes).
