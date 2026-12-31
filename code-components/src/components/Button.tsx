@@ -20,8 +20,9 @@ import type { GlyphName } from "@/src/icons/glyphs";
  *
  * Settings that reproduce v1 are opt-in; the defaults render v3's own button,
  * because sites built in v3 (CAF) rely on them. For an exact v1 clone: Layout
- * classic, Hover swap, Icon size site, Icon weight 0, and the text/icon
- * offsets and line height the site's v1 custom CSS uses.
+ * classic, Hover swap, Icon size site (site-paragraph when Text size is set),
+ * Icon weight 0, and the text/icon offsets and line height the site's v1
+ * custom CSS uses.
  */
 export const BUTTON_SIZE_OPTIONS = [
   "standard",
@@ -45,7 +46,7 @@ export type ButtonLayout = (typeof BUTTON_LAYOUT_OPTIONS)[number];
 export const BUTTON_HOVER_OPTIONS = ["standard", "swap"] as const;
 export type ButtonHover = (typeof BUTTON_HOVER_OPTIONS)[number];
 
-export const BUTTON_ICON_SIZE_OPTIONS = ["standard", "site"] as const;
+export const BUTTON_ICON_SIZE_OPTIONS = ["standard", "site", "site-paragraph"] as const;
 export type ButtonIconSize = (typeof BUTTON_ICON_SIZE_OPTIONS)[number];
 
 /* Paddings from the site's Sizing Button variables (site's own --_ set first,
@@ -161,14 +162,16 @@ ${PAINT_CSS}`;
 const BUTTON_CSS = `
 ${BUTTON_RESTING_CSS}
 .btn { cursor: pointer; }
+.btn-ip { display: inline-flex; font-size: ${P_TYPE.fontSize}; }
 ${HOVER_CSS}`;
 
 /* Classic layout: v1's markup, because v1's geometry comes from it. .btn-b
    carries colour and padding, so a link stretched or shrunk by its parent
    behaves as v1's did. .btn-l keeps the page's inherited font as its line
    strut, .btn-w is middle-aligned on that line, and the icon is inline after
-   the last word, so it follows the text when the label wraps. The link's own
-   colour only shows in its focus ring. */
+   the last word, so it follows the text when the label wraps. .btn-ip drops
+   the label's Text size, because v1's icon box is always a plain paragraph.
+   The link's own colour only shows in its focus ring. */
 const CLASSIC_CSS = `
 .btn-classic {
   color: inherit;
@@ -185,6 +188,7 @@ const CLASSIC_CSS = `
 .btn-t {${LABEL_TYPE}
 }
 .btn-i { display: inline-block; }
+.btn-ip { --btn-fs: initial; --btn-lh: initial; --btn-ls: initial; }
 .btn-i-before .icn { margin-right: var(--btn-gap); }
 .btn-i-after .icn { margin-left: var(--btn-gap); }
 ${PAINT_CSS}${HOVER_CSS}`;
@@ -244,13 +248,15 @@ export function Button({
     ...(classic && lineHeight > 0 && { lineHeight }),
   } as CSSProperties;
   const paint = `${buttonFamilyClass(colour)}${hover === "swap" ? " btn-swap" : ""}`;
+  const paragraphIcon = iconSize === "site-paragraph";
   const iconProps = {
-    size: iconSize === "site" ? "site" : "inherit",
+    size: iconSize === "standard" ? "inherit" : "site",
     weight: iconWeight,
     offset: iconOffset,
   } as const;
   const before = iconBefore !== "none" && <Icon glyph={iconBefore} {...iconProps} />;
   const after = icon !== "none" && <Icon glyph={icon} {...iconProps} />;
+  const iconBox = `btn-t btn-i${paragraphIcon ? " btn-ip" : ""}`;
   return (
     <a
       className={classic ? "btn-classic" : `btn ${paint}`}
@@ -264,9 +270,9 @@ export function Button({
           <span className={`btn-b ${paint}`}>
             <span className="btn-l" style={textOffset !== 0 ? { marginTop: `${textOffset}rem` } : undefined}>
               <span className="btn-w">
-                {before && <span className="btn-t btn-i btn-i-before">{before}</span>}
+                {before && <span className={`${iconBox} btn-i-before`}>{before}</span>}
                 <span className="btn-t">{text}</span>
-                {after && <span className="btn-t btn-i btn-i-after">{after}</span>}
+                {after && <span className={`${iconBox} btn-i-after`}>{after}</span>}
               </span>
             </span>
           </span>
@@ -274,9 +280,9 @@ export function Button({
       ) : (
         <>
           <Css css={BUTTON_CSS} />
-          {before}
+          {before && paragraphIcon ? <span className="btn-ip">{before}</span> : before}
           <span>{text}</span>
-          {after}
+          {after && paragraphIcon ? <span className="btn-ip">{after}</span> : after}
         </>
       )}
     </a>

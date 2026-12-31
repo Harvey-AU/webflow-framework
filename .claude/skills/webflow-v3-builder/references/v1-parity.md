@@ -45,7 +45,7 @@ Migrations must be exact clones. Set on the v3 Button:
 | Text size (e.g. xxsmall) | `Text size`, same name |
 | Weight inherit | `normal` when the site's body text is 400 (v3's inherit is the paragraph weight) |
 | filled hover | `Hover: swap` |
-| icon | `Icon size: site`, `Icon weight: 0`; an icon before the text goes in `Before text` |
+| icon | `Icon size: site`, `Icon weight: 0`; an icon before the text goes in `Before text`. With a `Text size`, use `site-paragraph`: v1's icon keeps the paragraph size (small arrow buttons come out 2–4px off otherwise) |
 
 Then read the site's head code for v1 tweaks and copy the numbers: `[lib=icon] --icon_element-margin-top` → `Icon offset em` (JO, CPSN: -0.25); margin-top on `.text-colour` → `Text offset rem` (CPSN: -0.2); `a { line-height }` → `Line height` (JO, CPSN: 0.75).
 A v1 row can hold a hidden third item, which doubles its gap: compare rows at tablet width and pick a `spacer-*` gap if needed.
