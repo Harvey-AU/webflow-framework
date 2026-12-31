@@ -31,7 +31,7 @@ export default declareComponent(DeclaredStack, {
       name: "Height",
       options: [...STACK_HEIGHT_OPTIONS],
       defaultValue: "auto",
-      tooltip: "Fill takes the full height of its grid cell and centres the content in it. Set the Grid's vertical alignment to stretch.",
+      tooltip: "Fill takes the full height of its grid cell and centres the content in it. Works with any Grid vertical alignment: use start to keep an image next to it at the top, at its own height.",
     }),
     children: props.Slot({ name: "Content" }),
   },

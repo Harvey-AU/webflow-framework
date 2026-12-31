@@ -18,7 +18,7 @@ Defaults from v1 production: Columns `two-50-50`, gaps `medium`, alignment `cent
 Reverse implementation: stacked+reverse → `flex-direction: column-reverse` in the media query (any child count, gap carries); multi-column reverse → `direction: rtl` on grid + `ltr` reset on children. NEVER v1's `order: 30/20/10` hack — it silently breaks past 3 children. Verify slot-child wrapping on canvas before trusting `grid-template-columns` (v2 ledger: slot wrappers broke grids twice).
 
 ### Stack  (vertical flex column)
-Slot. `Show` · `Alignment` (stretch/start/center/end, default stretch) · `Max width` (the site's max-width scale, default none) · `Height` (auto/fill, default auto; fill takes the whole grid cell and centres the content in it, for v1's centred text next to a top-aligned image: set the Grid's `Vertical alignment` to stretch). Spacing between children comes from Spacer blocks, not a gap — deliberate, so spacing is visible in the tree.
+Slot. `Show` · `Alignment` (stretch/start/center/end, default stretch) · `Max width` (the site's max-width scale, default none) · `Height` (auto/fill, default auto; fill takes the whole grid cell and centres the content in it, for v1's centred text next to a top-aligned image: set the Grid's `Vertical alignment` to `start`; on published pages an Image is itself the grid item, so `stretch` stretches the picture). Spacing between children comes from Spacer blocks, not a gap — deliberate, so spacing is visible in the tree.
 BUILT 2026-09-13 (`src/components/Stack.tsx`).
 
 ### Flex  (row/column group, e.g. buttons or tags)
